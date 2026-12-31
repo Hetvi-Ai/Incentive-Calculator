@@ -1,0 +1,3247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Regen Biocorps Incentive Calculator — Any Year</title>
+    <style>
+        :root {
+            --bg: #f1f6f9;
+            --surface: #ffffff;
+            --surface-alt: #f6fafb;
+            --border: #d5e2e8;
+            --border-strong: #b6cbd5;
+            --ink: #122a36;
+            --ink-soft: #435c68;
+            --ink-muted: #5d7682;
+            --brand: #0b6380;
+            --brand-deep: #073f52;
+            --brand-soft: #e6f3f8;
+            --emerald: #0a7b5c;
+            --emerald-soft: #e5f6f0;
+            --emerald-border: #9bd8c4;
+            --amber: #9a5a00;
+            --amber-soft: #fff7e6;
+            --amber-border: #f0ca7d;
+            --danger: #b4232c;
+            --danger-soft: #fdeeee;
+            --danger-border: #efb6ba;
+            --radius: 14px;
+            --radius-sm: 9px;
+            --shadow: 0 2px 10px rgba(7, 63, 82, 0.06);
+            --shadow-lg: 0 10px 28px rgba(7, 63, 82, 0.12);
+            color-scheme: light;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(circle at 0% 0%, rgba(11, 99, 128, 0.08), transparent 36%),
+                radial-gradient(circle at 100% 100%, rgba(10, 123, 92, 0.08), transparent 36%),
+                var(--bg);
+            color: var(--ink);
+            font: 15px/1.5 "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        .tabular {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Header */
+        .topbar {
+            background: linear-gradient(125deg, var(--brand-deep) 0%, var(--brand) 60%, #0d7a6e 100%);
+            color: #fff;
+            padding: 15px 20px;
+            border-bottom: 4px solid #f0b429;
+            box-shadow: 0 4px 18px rgba(7, 63, 82, 0.18);
+        }
+
+        .topbar-inner {
+            max-width: 1320px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-mark {
+            width: 46px;
+            height: 46px;
+            flex: none;
+            border-radius: 12px;
+            background: #fff;
+            color: var(--brand);
+            display: grid;
+            place-items: center;
+            font: 800 26px/1 Georgia, serif;
+            border: 2px solid #f0b429;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: clamp(18px, 2.4vw, 22px);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .brand p {
+            margin: 2px 0 0;
+            font-size: 12.5px;
+            opacity: 0.92;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .fy-picker {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            border-radius: var(--radius-sm);
+            padding: 4px 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .fy-picker select,
+        .fy-picker input[type="number"] {
+            background: #fff;
+            color: var(--ink);
+            border: 0;
+            border-radius: 6px;
+            padding: 4px 7px;
+            font-size: 12.5px;
+            font-weight: 700;
+        }
+
+        .fy-picker input[type="number"] {
+            width: 74px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid var(--border-strong);
+            background: var(--surface);
+            color: var(--ink);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.14s, border-color 0.14s;
+        }
+
+        .btn:hover {
+            background: var(--surface-alt);
+            border-color: var(--brand);
+        }
+
+        .btn-ghost-light {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.34);
+            color: #fff;
+        }
+
+        .btn-ghost-light:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-primary {
+            background: var(--brand);
+            border-color: var(--brand);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--brand-deep);
+            border-color: var(--brand-deep);
+        }
+
+        .btn-danger-outline {
+            color: var(--danger);
+            border-color: var(--danger-border);
+            background: #fff;
+        }
+
+        .btn-danger-outline:hover {
+            background: var(--danger-soft);
+            border-color: var(--danger);
+        }
+
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 12.2px;
+        }
+
+        :focus-visible {
+            outline: 3px solid #f0b429;
+            outline-offset: 2px;
+        }
+
+        /* Shell */
+        .shell {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 276px minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 12px;
+            position: sticky;
+            top: 14px;
+            max-height: calc(100vh - 28px);
+            overflow-y: auto;
+        }
+
+        .nav-group {
+            margin-bottom: 13px;
+        }
+
+        .nav-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .nav-label {
+            font-size: 10.8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--ink-muted);
+            padding: 6px 10px 4px;
+        }
+
+        .nav-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            text-align: left;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--ink-soft);
+            padding: 8.5px 10px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            margin-bottom: 2px;
+            transition: background 0.14s, color 0.14s, border-color 0.14s;
+        }
+
+        .nav-item:hover {
+            background: var(--surface-alt);
+            color: var(--ink);
+        }
+
+        .nav-item[aria-current="page"] {
+            background: var(--brand-soft);
+            border-color: #b7dbe8;
+            color: var(--brand-deep);
+            font-weight: 700;
+        }
+
+        .nav-item-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .nav-item-title {
+            font-size: 13.3px;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .nav-item-sub {
+            font-size: 11.2px;
+            color: var(--ink-muted);
+            font-weight: 500;
+            margin-top: 1px;
+        }
+
+        .nav-item[aria-current="page"] .nav-item-sub {
+            color: var(--brand);
+        }
+
+        .nav-badge {
+            flex: none;
+            font-size: 11.2px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            border: 1px solid var(--emerald-border);
+        }
+
+        .nav-badge.zero {
+            display: none;
+        }
+
+        .nav-badge.warn {
+            background: var(--amber-soft);
+            color: var(--amber);
+            border-color: var(--amber-border);
+        }
+
+        .mobile-nav-toggle {
+            display: none;
+        }
+
+        .workspace {
+            min-width: 0;
+        }
+
+        /* Category Header */
+        .cat-header {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--brand);
+            border-radius: var(--radius);
+            padding: 17px 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .cat-header h2 {
+            margin: 4px 0 4px;
+            font-size: clamp(19px, 2.3vw, 23px);
+            letter-spacing: -0.01em;
+        }
+
+        .cat-header p {
+            margin: 0;
+            font-size: 13.2px;
+            color: var(--ink-soft);
+        }
+
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            font-size: 11.2px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--brand-soft);
+            color: var(--brand-deep);
+            border: 1px solid #c5e2ed;
+        }
+
+        .pill-period {
+            background: var(--amber-soft);
+            color: var(--amber);
+            border-color: var(--amber-border);
+        }
+
+        .pill-green {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            border-color: var(--emerald-border);
+        }
+
+        .cat-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        /* Quarter Tabs Bar (Prominent, clean, spacious) */
+        .q-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .q-tab {
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            color: var(--ink-soft);
+            border-radius: 11px;
+            padding: 10px 12px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: var(--shadow);
+            transition: border-color 0.14s, background 0.14s, color 0.14s;
+        }
+
+        .q-tab:hover {
+            border-color: var(--brand);
+            background: var(--surface-alt);
+        }
+
+        .q-tab.active {
+            border-color: var(--brand);
+            background: var(--brand);
+            color: #fff;
+        }
+
+        .q-tab-text strong {
+            display: block;
+            font-size: 13.8px;
+            line-height: 1.2;
+        }
+
+        .q-tab-text span {
+            display: block;
+            font-size: 11.5px;
+            opacity: 0.85;
+            margin-top: 2px;
+        }
+
+        .q-tab-val {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            border: 1px solid var(--emerald-border);
+            white-space: nowrap;
+        }
+
+        .q-tab.active .q-tab-val {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.35);
+        }
+
+        .q-tab-val.empty {
+            display: none;
+        }
+
+        .q-tab-ref-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #f0b429;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        /* Two-column layout */
+        .calc-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 345px;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 14px;
+        }
+
+        .card:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-title {
+            margin: 0 0 13px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 13px;
+        }
+
+        .form-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .field label {
+            font-size: 12.8px;
+            font-weight: 600;
+            color: var(--ink-soft);
+        }
+
+        .field input[type="number"],
+        .field input[type="text"],
+        .field select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            background: var(--surface-alt);
+            color: var(--ink);
+            font-size: 14.5px;
+            transition: border-color 0.14s, background 0.14s;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--brand);
+            background: #fff;
+        }
+
+        .hint {
+            font-size: 11.4px;
+            color: var(--ink-muted);
+            min-height: 14px;
+        }
+
+        .hint.inr {
+            color: var(--brand);
+            font-weight: 600;
+        }
+
+        .check-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface-alt);
+            cursor: pointer;
+        }
+
+        .check-row:hover {
+            border-color: var(--brand);
+            background: var(--brand-soft);
+        }
+
+        .check-row input[type="checkbox"],
+        .check-row input[type="radio"] {
+            margin: 2px 0 0;
+            width: 17px;
+            height: 17px;
+            flex: none;
+            accent-color: var(--brand);
+        }
+
+        .check-row strong {
+            display: block;
+            font-size: 13.2px;
+            color: var(--ink);
+        }
+
+        .check-row span {
+            display: block;
+            font-size: 11.8px;
+            color: var(--ink-muted);
+        }
+
+        .divider {
+            border: 0;
+            border-top: 1px solid var(--border);
+            margin: 14px 0;
+        }
+
+        /* Month Sub-cards (3 clean cards per quarter) */
+        .month-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            background: var(--surface-alt);
+            margin-bottom: 12px;
+        }
+
+        .month-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .month-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border-strong);
+        }
+
+        .month-card-head h4 {
+            margin: 0;
+            font-size: 14.2px;
+            color: var(--brand-deep);
+        }
+
+        .month-mini-result {
+            font-size: 12.6px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid var(--border);
+            color: var(--ink-soft);
+        }
+
+        .month-mini-result.ok {
+            background: var(--emerald-soft);
+            border-color: var(--emerald-border);
+            color: var(--emerald);
+        }
+
+        .month-mini-result.warn {
+            background: var(--amber-soft);
+            border-color: var(--amber-border);
+            color: var(--amber);
+        }
+
+        .month-mini-result.bad {
+            background: var(--danger-soft);
+            border-color: var(--danger-border);
+            color: var(--danger);
+        }
+
+        /* Result Panel */
+        .result-panel {
+            position: sticky;
+            top: 14px;
+            background: var(--surface);
+            border: 2px solid var(--emerald-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .result-panel.status-warn {
+            border-color: var(--amber-border);
+        }
+
+        .result-panel.status-bad {
+            border-color: var(--danger-border);
+        }
+
+        .result-panel.status-idle {
+            border-color: var(--border);
+        }
+
+        .result-hero {
+            padding: 18px 20px;
+            background: linear-gradient(145deg, #0b6b57 0%, #074c45 100%);
+            color: #fff;
+        }
+
+        .result-panel.status-warn .result-hero {
+            background: linear-gradient(145deg, #b36b00 0%, #864d00 100%);
+        }
+
+        .result-panel.status-bad .result-hero {
+            background: linear-gradient(145deg, #a82028 0%, #7d171e 100%);
+        }
+
+        .result-panel.status-idle .result-hero {
+            background: linear-gradient(145deg, var(--brand) 0%, var(--brand-deep) 100%);
+        }
+
+        .result-kicker {
+            font-size: 11.2px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            opacity: 0.9;
+        }
+
+        .result-amount {
+            margin: 4px 0 6px;
+            font-size: clamp(27px, 2.9vw, 36px);
+            font-weight: 800;
+            line-height: 1.1;
+            overflow-wrap: anywhere;
+        }
+
+        .result-sub {
+            font-size: 12.2px;
+            opacity: 0.92;
+        }
+
+        .result-body {
+            padding: 15px 17px;
+        }
+
+        .kv-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .kv-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            padding: 6.5px 0;
+            border-bottom: 1px dashed var(--border);
+            font-size: 12.8px;
+        }
+
+        .kv-list li:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .kv-key {
+            color: var(--ink-soft);
+        }
+
+        .kv-val {
+            font-weight: 700;
+            color: var(--ink);
+            text-align: right;
+        }
+
+        .kv-val.ok {
+            color: var(--emerald);
+        }
+
+        .kv-val.warn {
+            color: var(--amber);
+        }
+
+        .kv-val.bad {
+            color: var(--danger);
+        }
+
+        .fy-summary-box {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+        }
+
+        .fy-summary-box h5 {
+            margin: 0 0 6px;
+            font-size: 11.2px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--ink-muted);
+        }
+
+        .fy-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            font-size: 11.6px;
+        }
+
+        .fy-mini-cell {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 4px 5px;
+            text-align: center;
+        }
+
+        .fy-mini-cell.cur {
+            border-color: var(--brand);
+            background: var(--brand-soft);
+        }
+
+        .fy-mini-cell span {
+            display: block;
+            color: var(--ink-muted);
+            font-size: 10.5px;
+        }
+
+        .fy-mini-cell strong {
+            display: block;
+            color: var(--ink);
+            margin-top: 1px;
+        }
+
+        .fy-mini-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 7px;
+            padding-top: 6px;
+            border-top: 1px dashed var(--border-strong);
+            font-size: 12.6px;
+            font-weight: 700;
+            color: var(--brand-deep);
+        }
+
+        /* Callouts */
+        .callout {
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 12.5px;
+            line-height: 1.45;
+            margin-top: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--ink-soft);
+        }
+
+        .callout-info {
+            background: var(--brand-soft);
+            border-color: #b7dbe8;
+            color: var(--brand-deep);
+        }
+
+        .callout-ok {
+            background: var(--emerald-soft);
+            border-color: var(--emerald-border);
+            color: #075943;
+        }
+
+        .callout-warn {
+            background: var(--amber-soft);
+            border-color: var(--amber-border);
+            color: #6e3f00;
+        }
+
+        .callout-bad {
+            background: var(--danger-soft);
+            border-color: var(--danger-border);
+            color: #841820;
+        }
+
+        /* Tables */
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.8px;
+        }
+
+        th,
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            background: var(--surface-alt);
+            color: var(--ink-soft);
+            font-size: 11.2px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        td.num,
+        th.num {
+            text-align: right;
+        }
+
+        tr.active-row {
+            background: var(--emerald-soft);
+        }
+
+        tr.active-row td {
+            font-weight: 700;
+            color: #075943;
+            border-bottom-color: var(--emerald-border);
+        }
+
+        tr.total-row {
+            background: var(--brand-soft);
+        }
+
+        tr.total-row td {
+            font-weight: 700;
+            color: var(--brand-deep);
+            border-top: 2px solid var(--brand);
+            border-bottom: 0;
+        }
+
+        .status-tag {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-size: 11.2px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .tag-ok {
+            background: var(--emerald-soft);
+            color: var(--emerald);
+            border: 1px solid var(--emerald-border);
+        }
+
+        .tag-bad {
+            background: var(--danger-soft);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+
+        .tag-warn {
+            background: var(--amber-soft);
+            color: var(--amber);
+            border-color: var(--amber-border);
+            border: 1px solid var(--amber-border);
+        }
+
+        .tag-muted {
+            background: var(--surface-alt);
+            color: var(--ink-muted);
+            border: 1px solid var(--border);
+        }
+
+        .rules-list {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 12.8px;
+            color: var(--ink-soft);
+        }
+
+        .rules-list li {
+            margin-bottom: 4px;
+        }
+
+        .prod-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .prod-chip {
+            font-size: 11.8px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .prod-chip.grp-a {
+            background: #e8f4fb;
+            border-color: #b7dcee;
+            color: #094f70;
+        }
+
+        .prod-chip.grp-b {
+            background: #eef8f1;
+            border-color: #bfe2c9;
+            color: #105c2e;
+        }
+
+        .prod-chip.grp-c {
+            background: #f5f2fb;
+            border-color: #d6cbed;
+            color: #4a317a;
+        }
+
+        .member-row {
+            display: grid;
+            grid-template-columns: 1fr 155px auto;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .member-row input {
+            padding: 8px 10px;
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            background: var(--surface-alt);
+            color: var(--ink);
+            font-size: 13.8px;
+        }
+
+        .summary-hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .kpi-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--brand);
+            border-radius: var(--radius);
+            padding: 15px 17px;
+            box-shadow: var(--shadow);
+        }
+
+        .kpi-card.emerald {
+            border-top-color: var(--emerald);
+            background: linear-gradient(180deg, #f3fbf8 0%, #fff 100%);
+        }
+
+        .kpi-card.amber {
+            border-top-color: #d98a00;
+        }
+
+        .kpi-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--ink-muted);
+        }
+
+        .kpi-value {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--ink);
+            margin: 4px 0;
+        }
+
+        .kpi-card.emerald .kpi-value {
+            color: var(--emerald);
+        }
+
+        .kpi-note {
+            font-size: 11.8px;
+            color: var(--ink-soft);
+        }
+
+        details {
+            margin-top: 10px;
+        }
+
+        summary {
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--brand-deep);
+            padding: 5px 0;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .footer-note {
+            max-width: 1320px;
+            margin: 0 auto 26px;
+            padding: 0 20px;
+            font-size: 12px;
+            color: var(--ink-muted);
+            text-align: center;
+        }
+
+        @media (max-width: 1080px) {
+            .calc-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .result-panel {
+                position: static;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .shell {
+                grid-template-columns: minmax(0, 1fr);
+                padding: 12px;
+            }
+
+            .mobile-nav-toggle {
+                display: inline-flex;
+                width: 100%;
+                justify-content: space-between;
+                padding: 11px 14px;
+                background: var(--surface);
+                border: 1px solid var(--border-strong);
+                border-radius: var(--radius-sm);
+                font-weight: 700;
+                color: var(--brand-deep);
+            }
+
+            .sidebar {
+                position: static;
+                max-height: none;
+                display: none;
+            }
+
+            .sidebar.open {
+                display: block;
+            }
+
+            .q-tabs {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .form-grid-3 {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .member-row {
+                grid-template-columns: 1fr 120px auto;
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .sidebar,
+            .mobile-nav-toggle,
+            .top-actions,
+            .cat-actions,
+            .q-tabs,
+            .no-print {
+                display: none !important;
+            }
+
+            .shell {
+                display: block;
+                max-width: none;
+                padding: 0;
+            }
+
+            .topbar {
+                background: #fff !important;
+                color: #111 !important;
+                border-bottom: 2px solid #0b6380;
+                box-shadow: none;
+                padding: 8px 0;
+            }
+
+            .card,
+            .cat-header,
+            .result-panel {
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+
+            .result-hero {
+                background: #f1f6f9 !important;
+                color: #111 !important;
+                border-bottom: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">R</div>
+                <div>
+                    <h1>Regen Biocorps AHI (P) Ltd.</h1>
+                    <p id="headerSubtitle">Incentive Calculator &middot; Q1 to Q4 &middot; Any Financial Year</p>
+                </div>
+            </div>
+            <div class="top-actions">
+                <div class="fy-picker" title="Each year keeps its own saved Q1–Q4 data separately">
+                    <label for="fyMode">Year:</label>
+                    <select id="fyMode" aria-label="Financial Year mode">
+                        <option value="generic">Any Year</option>
+                        <option value="custom">Specific F.Y.</option>
+                    </select>
+                    <input type="number" id="fyStartYear" min="2000" max="2100" step="1"
+                        aria-label="Financial year start year" hidden>
+                    <span id="fyLabelBadge"></span>
+                </div>
+                <button type="button" class="btn btn-ghost-light" data-go="summary">Overall Summary</button>
+                <button type="button" class="btn btn-ghost-light" id="btnPrint">Print / PDF</button>
+                <button type="button" class="btn btn-ghost-light" id="btnResetAll">Reset Year</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="shell">
+        <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-expanded="false"
+            aria-controls="sidebarNav">
+            <span id="mobileNavLabel">Category: Volume Incentive</span>
+            <span>&#9776; Switch</span>
+        </button>
+
+        <aside class="sidebar" id="sidebarNav" aria-label="Incentive categories">
+            <div class="nav-group">
+                <div class="nav-label">Core Incentives (Claim Higher)</div>
+                <button type="button" class="nav-item" data-tab="volume">
+                    <span class="nav-item-text">
+                        <span class="nav-item-title">Volume Incentive</span>
+                        <span class="nav-item-sub">Choose Q1 / Q2 / Q3 / Q4</span>
+                    </span>
+                    <span class="nav-badge zero tabular" id="badge-volume"></span>
+                </button>
+                <button type="button" class="nav-item" data-tab="group">
+                    <span class="nav-item-text">
+                        <span class="nav-item-title">Group Incentive</span>
+                        <span class="nav-item-sub">Choose Q1 / Q2 / Q3 / Q4</span>
+                    </span>
+                    <span class="nav-badge zero tabular" id="badge-group"></span>
+                </button>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-label">Product-Wise (Separated)</div>
+                <button type="button" class="nav-item" data-tab="thermo-pow">
+                    <span class="nav-item-text">
+                        <span class="nav-item-title">Thermogard (Powder)</span>
+                        <span class="nav-item-sub">Q1&ndash;Q4 &middot; ref: Apr&ndash;Jul</span>
+                    </span>
+                    <span class="nav-badge zero tabular" id="badge-thermo-pow"></span>
+                </button>
+                <button type="button" class="nav-item" data-tab="thermo-liq">
+                    <span class="nav-item-text">
+                        <span class="nav-item-title">Thermogard (Liquid)</span>
+                        <span class="nav-item-sub">Q1&ndash;Q4 &middot; ref: Apr&ndash;Jul</span>
+                    </span>
+                    <span class="nav-badge zero tabular" id="badge-thermo-liq"></span>
+                </button>
+                <button type="button" class="nav-item" data-tab="crdx-liq">
+                    <span class="nav-item-text">
+                        <span class="nav-item-title">CRDX IR (Liquid)</span>
+                        <span class="nav-item-sub">Q1&ndash;Q4 &middot; ref: Q1 &amp; Q2</span>
+                    </span>
+                    <span class="nav-badge zero tabular" id="badge-crdx-liq"></span>
+                </button>
+                <button type="button" class="nav-item" data-tab="crdx-pow">
+                    <span class="nav-item-text">
+                        <span class="nav-item-title">CRDX IR (Powder)</span>
+                        <span class="nav-item-sub">Q1&ndash;Q4 &middot; ref: Q3 &amp; Q4</span>
+                    </span>
+                    <span class="nav-badge zero tabular" id="badge-crdx-pow"></span>
+                </button>
+                <button type="button" class="nav-item" data-tab="colikil-pow">
+                    <span class="nav-item-text">
+                        <span class="nav-item-title">Colikil R (Powder)</span>
+                        <span class="nav-item-sub">Q1&ndash;Q4 &middot; ref: Q3 &amp; Q4</span>
+                    </span>
+                    <span class="nav-badge zero tabular" id="badge-colikil-pow"></span>
+                </button>
+                <button type="button" class="nav-item" data-tab="laygrow-neph">
+                    <span class="nav-item-text">
+                        <span class="nav-item-title">Laygrow &amp; Nephrona-U</span>
+                        <span class="nav-item-sub">Q1&ndash;Q4 &middot; ref: Q3</span>
+                    </span>
+                    <span class="nav-badge zero tabular" id="badge-laygrow-neph"></span>
+                </button>
+                <button type="button" class="nav-item" data-tab="mantox-combo">
+                    <span class="nav-item-text">
+                        <span class="nav-item-title">Mantox / NUO / Gutsol / Hep-ES</span>
+                        <span class="nav-item-sub">Q1&ndash;Q4 &middot; ref: Q1&ndash;Q3</span>
+                    </span>
+                    <span class="nav-badge zero tabular" id="badge-mantox-combo"></span>
+                </button>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-label">Special Monthly Scheme</div>
+                <button type="button" class="nav-item" data-tab="eight-great">
+                    <span class="nav-item-text">
+                        <span class="nav-item-title">Eight is Great / Dus ka Dum</span>
+                        <span class="nav-item-sub">Choose Q1 / Q2 / Q3 / Q4</span>
+                    </span>
+                    <span class="nav-badge zero tabular" id="badge-eight-great"></span>
+                </button>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-label">Leadership &amp; Report</div>
+                <button type="button" class="nav-item" data-tab="team-leader">
+                    <span class="nav-item-text">
+                        <span class="nav-item-title">Team Leader Incentive</span>
+                        <span class="nav-item-sub">Max 150% of team avg</span>
+                    </span>
+                    <span class="nav-badge zero tabular" id="badge-team-leader"></span>
+                </button>
+                <button type="button" class="nav-item" data-tab="summary">
+                    <span class="nav-item-text">
+                        <span class="nav-item-title">Overall Summary</span>
+                        <span class="nav-item-sub">Q1&ndash;Q4 &amp; Annual totals</span>
+                    </span>
+                    <span class="nav-badge zero tabular" id="badge-summary"></span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <!-- ==================== 1. VOLUME INCENTIVE ==================== -->
+            <section class="tab-panel" data-panel="volume">
+                <div class="cat-header">
+                    <div>
+                        <div class="pills">
+                            <span class="pill">Volume Incentive PDF</span>
+                            <span class="pill pill-period" data-fy-pill>Any Year &middot; Monthly</span>
+                            <span class="pill pill-green">Frontline: S.E, SR. S.E, ASM, SR. ASM</span>
+                        </div>
+                        <h2>Volume Incentive</h2>
+                        <p>Select Q1, Q2, Q3, or Q4 below. Each quarter saves separately and adds up automatically to
+                            your full-year total.</p>
+                    </div>
+                    <div class="cat-actions">
+                        <button type="button" class="btn btn-sm btn-danger-outline" data-reset-qtr="volume">Clear
+                            Quarter</button>
+                        <button type="button" class="btn btn-sm btn-danger-outline" data-reset="volume">Clear All
+                            Q1&ndash;Q4</button>
+                    </div>
+                </div>
+
+                <div class="q-tabs" id="vol-qtabs" role="tablist" aria-label="Select quarter for Volume Incentive">
+                </div>
+
+                <div class="calc-grid">
+                    <div>
+                        <div class="card">
+                            <h3 class="card-title" id="vol-settings-title">Quarter &amp; Territory Settings</h3>
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="vol-target">Monthly Target (&#8377;)</label>
+                                    <input type="number" id="vol-target" min="0" step="1000" placeholder="e.g. 600000">
+                                    <span class="hint inr" id="hint-vol-target"></span>
+                                </div>
+                                <label class="check-row" for="vol-new-territory" style="align-self:end;">
+                                    <input type="checkbox" id="vol-new-territory">
+                                    <div>
+                                        <strong>New Territory (below 1 year old)</strong>
+                                        <span>Unlocks Slab 1: &#8377;3.60L to &#8377;6.00L at 1%</span>
+                                    </div>
+                                </label>
+                                <label class="check-row" for="vol-custom-targets" style="align-self:end;">
+                                    <input type="checkbox" id="vol-custom-targets">
+                                    <div>
+                                        <strong>Different target per month</strong>
+                                        <span>Override default target for each month</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="card-title" id="vol-months-title">Monthly Sales Entries</h3>
+                            <div id="vol-months-container"></div>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="card-title">Official Volume Incentive Slabs (Monthly)</h3>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Slab</th>
+                                            <th>Monthly Sale Range</th>
+                                            <th class="num">Rate</th>
+                                            <th class="num">Min New &amp; Focused Sales</th>
+                                            <th>Condition</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Slab 1</td>
+                                            <td>&#8377;3.60 Lakh to &#8377;6.00 Lakh</td>
+                                            <td class="num tabular">1.00%</td>
+                                            <td class="num tabular">&#8377;50,000</td>
+                                            <td>Only for New Territories (&lt; 1 yr)</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Slab 2</td>
+                                            <td>&#8377;6.00 Lakh to &#8377;8.00 Lakh</td>
+                                            <td class="num tabular">1.25%</td>
+                                            <td class="num tabular">&#8377;1,40,000</td>
+                                            <td>All eligible territories</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Slab 3</td>
+                                            <td>&#8377;8.00 Lakh to &#8377;12.00 Lakh</td>
+                                            <td class="num tabular">1.50%</td>
+                                            <td class="num tabular">&#8377;2,00,000</td>
+                                            <td>All eligible territories</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="callout callout-info">
+                                <strong>Payment Factor:</strong> &le;60 days = <strong>100%</strong> &middot;
+                                61&ndash;75 days = <strong>80%</strong> &middot; 76&ndash;89 days = <strong>70%</strong>
+                                &middot; After 90 days = <strong>0%</strong>.
+                                <strong>Goods Return:</strong> 2&times; deducted from total sales.
+                            </div>
+                            <details>
+                                <summary>Terms, General Eligibility &amp; Focused Products (9)</summary>
+                                <ul class="rules-list" style="margin-top:8px;">
+                                    <li>Double the value of goods return (2&times;) is deducted from total sales
+                                        considered for incentive.</li>
+                                    <li>Team members cannot avail a slab below their monthly target slab (Rule #9).</li>
+                                    <li>Claim only ONE incentive &mdash; whichever is higher between
+                                        <strong>Volume</strong> and <strong>Group</strong>.</li>
+                                    <li>Team leaders get max 150% of average incentive earned by team members (min 50%
+                                        earning).</li>
+                                    <li>Disbursed in alternate quarter (Q1 &rarr; Q3, Q2 &rarr; Q4, Q3 &rarr; Next FY
+                                        Q1, Q4 &rarr; Next FY Q2).</li>
+                                </ul>
+                                <div class="prod-chips" id="vol-focused-chips"></div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <aside class="result-panel status-idle" id="res-volume" aria-live="polite"></aside>
+                </div>
+            </section>
+
+            <!-- ==================== 2. GROUP INCENTIVE ==================== -->
+            <section class="tab-panel" data-panel="group" hidden>
+                <div class="cat-header">
+                    <div>
+                        <div class="pills">
+                            <span class="pill">Group Incentive PDF</span>
+                            <span class="pill pill-period" data-fy-pill>Any Year &middot; Quarterly</span>
+                            <span class="pill pill-green">Frontline: S.E, SR. S.E, ASM, SR. ASM</span>
+                        </div>
+                        <h2>Group Incentive</h2>
+                        <p>Select Q1 (22%), Q2 (20%), Q3 (26%), or Q4 (32%) below. Full-year totals combine all 4
+                            quarters automatically.</p>
+                    </div>
+                    <div class="cat-actions">
+                        <button type="button" class="btn btn-sm btn-primary" id="btnLoadGroupExample">Load PDF Q1
+                            Example</button>
+                        <button type="button" class="btn btn-sm btn-danger-outline" data-reset-qtr="group">Clear
+                            Quarter</button>
+                        <button type="button" class="btn btn-sm btn-danger-outline" data-reset="group">Clear All
+                            Q1&ndash;Q4</button>
+                    </div>
+                </div>
+
+                <div class="q-tabs" id="grp-qtabs" role="tablist" aria-label="Select quarter for Group Incentive"></div>
+
+                <div class="calc-grid">
+                    <div>
+                        <div class="card">
+                            <h3 class="card-title" id="grp-budget-title">Yearly Budget &amp; Selected Quarter Target
+                            </h3>
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="grp-yearly-target">Total Yearly Target / Budget (&#8377;)</label>
+                                    <input type="number" id="grp-yearly-target" min="0" step="100000"
+                                        placeholder="e.g. 9000000">
+                                    <span class="hint inr" id="hint-grp-yt"></span>
+                                </div>
+                                <div class="field">
+                                    <label for="grp-qtr-target" id="grp-qt-label">Quarter Target (&#8377;)</label>
+                                    <input type="number" id="grp-qtr-target" min="0" step="10000"
+                                        placeholder="e.g. 2250000">
+                                    <span class="hint inr" id="hint-grp-qt"></span>
+                                </div>
+                            </div>
+                            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;" id="grp-qt-helpers">
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="card-title" id="grp-sales-title">Quarterly Sales by Product Group &amp;
+                                Deductions</h3>
+                            <div class="form-grid-3">
+                                <div class="field">
+                                    <label for="grp-a">Group A Sales (&#8377;) &middot; Req 20%*</label>
+                                    <input type="number" id="grp-a" min="0" step="1000" placeholder="Compulsory">
+                                    <span class="hint inr" id="hint-grp-a"></span>
+                                </div>
+                                <div class="field">
+                                    <label for="grp-b">Group B Sales (&#8377;) &middot; Req 58%</label>
+                                    <input type="number" id="grp-b" min="0" step="1000" placeholder="0">
+                                    <span class="hint inr" id="hint-grp-b"></span>
+                                </div>
+                                <div class="field">
+                                    <label for="grp-c">Group C Sales (&#8377;) &middot; Req 22%</label>
+                                    <input type="number" id="grp-c" min="0" step="1000" placeholder="0">
+                                    <span class="hint inr" id="hint-grp-c"></span>
+                                </div>
+                            </div>
+                            <hr class="divider">
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="grp-cn">Credit Notes (&#8377;)</label>
+                                    <input type="number" id="grp-cn" min="0" step="500" placeholder="0">
+                                    <span class="hint inr" id="hint-grp-cn"></span>
+                                </div>
+                                <div class="field">
+                                    <label for="grp-gr">Goods Return (&#8377;) &mdash; deducted 2&times;</label>
+                                    <input type="number" id="grp-gr" min="0" step="500" placeholder="0">
+                                    <span class="hint inr" id="hint-grp-gr"></span>
+                                </div>
+                                <div class="field">
+                                    <label for="grp-inst">Institutional Sales (special rate) (&#8377;)</label>
+                                    <input type="number" id="grp-inst" min="0" step="500" placeholder="0">
+                                    <span class="hint">Excluded per Calculation #2</span>
+                                </div>
+                                <div class="field">
+                                    <label for="grp-pay">100% Payment Collection Period</label>
+                                    <select id="grp-pay">
+                                        <option value="1">Within 60 days (100% payout)</option>
+                                        <option value="0.8">61 to 75 days (80% payout)</option>
+                                        <option value="0.7">After 75 to 89 days (70% payout)</option>
+                                        <option value="0">After 90 days (0% payout)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <label class="check-row" for="grp-strict-share" style="margin-top:12px;">
+                                <input type="checkbox" id="grp-strict-share">
+                                <div>
+                                    <strong>Strict hold if any Group % (A/B/C) is short</strong>
+                                    <span>When checked, payout shows &#8377;0 whenever Group A (20%), B (58%), or C
+                                        (22%) is short.</span>
+                                </div>
+                            </label>
+                            <div class="callout callout-info">
+                                <strong>Important:</strong> Do not count a goods return again inside Credit Notes
+                                (otherwise it gets deducted 3&times; instead of 2&times;).
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="card-title" id="grp-bd-title">Group-Wise Achievement Breakdown</h3>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Group</th>
+                                            <th class="num">Weightage</th>
+                                            <th class="num">Required (&#8377;)</th>
+                                            <th class="num">Entered Sale (&#8377;)</th>
+                                            <th class="num">% of Target</th>
+                                            <th class="num">Shortfall / Surplus</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="grp-breakdown-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="card-title">Full-Year Budget Slab Table (Active Slab Highlighted)</h3>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>FY Budget Slab</th>
+                                            <th class="num">Basic Group Incentive</th>
+                                            <th class="num" id="grp-slab-qcol">Selected Quarter Share</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="grp-slab-body"></tbody>
+                                </table>
+                            </div>
+                            <details>
+                                <summary>Product Lists (Group A, Group B, Group C) &amp; Rules</summary>
+                                <div style="margin-top:8px; font-size:12px; font-weight:700;">Group A &mdash; 20%
+                                    Weightage (Compulsory):</div>
+                                <div class="prod-chips" id="grp-a-chips"></div>
+                                <div style="margin-top:8px; font-size:12px; font-weight:700;">Group B &mdash; 58%
+                                    Weightage:</div>
+                                <div class="prod-chips" id="grp-b-chips"></div>
+                                <div style="margin-top:8px; font-size:12px; font-weight:700;">Group C &mdash; 22%
+                                    Weightage:</div>
+                                <div class="prod-chips" id="grp-c-chips"></div>
+                                <ul class="rules-list" style="margin-top:10px;">
+                                    <li>To earn 100% incentive, sale of Group A is compulsory.</li>
+                                    <li>Team members cannot avail a slab below their target (Rule #10).</li>
+                                    <li>Net Sales = Gross Sales &minus; Credit Notes &minus; Institutional Sales &minus;
+                                        2&times; Goods Return.</li>
+                                    <li>Claim whichever is higher (Group Incentive or Volume Incentive).</li>
+                                    <li>PDF example: Yearly &#8377;90L &rarr; Basic &#8377;3,00,000; Q1 (22%) target
+                                        &#8377;22.5L, achieved &#8377;25L &rarr; Earned &#8377;66,000.</li>
+                                </ul>
+                            </details>
+                        </div>
+                    </div>
+
+                    <aside class="result-panel status-idle" id="res-group" aria-live="polite"></aside>
+                </div>
+            </section>
+
+            <!-- ==================== 3–7. SINGLE-PRODUCT SCHEMES (Q1–Q4 TABS) ==================== -->
+            <section class="tab-panel" data-panel="thermo-pow" hidden>
+                <div class="cat-header">
+                    <div>
+                        <div class="pills"><span class="pill">Product Incentives PDF &middot; Page 1</span><span
+                                class="pill pill-period">Q1&ndash;Q4 Tabs (PDF ref: 1 Apr&ndash;31 Jul)</span></div>
+                        <h2>Thermogard (Powder)</h2>
+                        <p>Choose Q1, Q2, Q3, or Q4 below to record quantities for each quarter; tiers calculate on the
+                            combined total.</p>
+                    </div>
+                    <div class="cat-actions"><button type="button" class="btn btn-sm btn-danger-outline"
+                            data-reset="thermo-pow">Clear Section</button></div>
+                </div>
+                <div class="q-tabs" id="qtabs-thermo-pow" role="tablist"></div>
+                <div class="calc-grid">
+                    <div id="mount-thermo-pow"></div>
+                    <aside class="result-panel status-idle" id="res-thermo-pow" aria-live="polite"></aside>
+                </div>
+            </section>
+
+            <section class="tab-panel" data-panel="thermo-liq" hidden>
+                <div class="cat-header">
+                    <div>
+                        <div class="pills"><span class="pill">Product Incentives PDF &middot; Page 1</span><span
+                                class="pill pill-period">Q1&ndash;Q4 Tabs (PDF ref: 1 Apr&ndash;31 Jul)</span></div>
+                        <h2>Thermogard (Liquid)</h2>
+                        <p>Choose Q1, Q2, Q3, or Q4 below to record quantities for each quarter; tiers calculate on the
+                            combined total.</p>
+                    </div>
+                    <div class="cat-actions"><button type="button" class="btn btn-sm btn-danger-outline"
+                            data-reset="thermo-liq">Clear Section</button></div>
+                </div>
+                <div class="q-tabs" id="qtabs-thermo-liq" role="tablist"></div>
+                <div class="calc-grid">
+                    <div id="mount-thermo-liq"></div>
+                    <aside class="result-panel status-idle" id="res-thermo-liq" aria-live="polite"></aside>
+                </div>
+            </section>
+
+            <section class="tab-panel" data-panel="crdx-liq" hidden>
+                <div class="cat-header">
+                    <div>
+                        <div class="pills"><span class="pill">Product Incentives PDF &middot; Page 2</span><span
+                                class="pill pill-period">Q1&ndash;Q4 Tabs (PDF ref: Q1 &amp; Q2)</span></div>
+                        <h2>CRDX IR (Liquid)</h2>
+                        <p>Choose Q1, Q2, Q3, or Q4 below. Dot marks the original PDF reference quarters (Q1 &amp; Q2).
+                        </p>
+                    </div>
+                    <div class="cat-actions"><button type="button" class="btn btn-sm btn-danger-outline"
+                            data-reset="crdx-liq">Clear Section</button></div>
+                </div>
+                <div class="q-tabs" id="qtabs-crdx-liq" role="tablist"></div>
+                <div class="calc-grid">
+                    <div id="mount-crdx-liq"></div>
+                    <aside class="result-panel status-idle" id="res-crdx-liq" aria-live="polite"></aside>
+                </div>
+            </section>
+
+            <section class="tab-panel" data-panel="crdx-pow" hidden>
+                <div class="cat-header">
+                    <div>
+                        <div class="pills"><span class="pill">Product Incentives PDF &middot; Page 2</span><span
+                                class="pill pill-period">Q1&ndash;Q4 Tabs (PDF ref: Q3 &amp; Q4)</span></div>
+                        <h2>CRDX IR (Powder)</h2>
+                        <p>Choose Q1, Q2, Q3, or Q4 below (Tier 3 fixed bonus is &#8377;1,100). Dot marks Q3 &amp; Q4.
+                        </p>
+                    </div>
+                    <div class="cat-actions"><button type="button" class="btn btn-sm btn-danger-outline"
+                            data-reset="crdx-pow">Clear Section</button></div>
+                </div>
+                <div class="q-tabs" id="qtabs-crdx-pow" role="tablist"></div>
+                <div class="calc-grid">
+                    <div id="mount-crdx-pow"></div>
+                    <aside class="result-panel status-idle" id="res-crdx-pow" aria-live="polite"></aside>
+                </div>
+            </section>
+
+            <section class="tab-panel" data-panel="colikil-pow" hidden>
+                <div class="cat-header">
+                    <div>
+                        <div class="pills"><span class="pill">Product Incentives PDF &middot; Page 3</span><span
+                                class="pill pill-period">Q1&ndash;Q4 Tabs (PDF ref: Q3 &amp; Q4)</span></div>
+                        <h2>Colikil R (Powder)</h2>
+                        <p>Choose Q1, Q2, Q3, or Q4 below (1 kg to 300 kg stated in PDF; no extra bonuses).</p>
+                    </div>
+                    <div class="cat-actions"><button type="button" class="btn btn-sm btn-danger-outline"
+                            data-reset="colikil-pow">Clear Section</button></div>
+                </div>
+                <div class="q-tabs" id="qtabs-colikil-pow" role="tablist"></div>
+                <div class="calc-grid">
+                    <div id="mount-colikil-pow"></div>
+                    <aside class="result-panel status-idle" id="res-colikil-pow" aria-live="polite"></aside>
+                </div>
+            </section>
+
+            <!-- ==================== 8. LAYGROW & NEPHRONA-U ==================== -->
+            <section class="tab-panel" data-panel="laygrow-neph" hidden>
+                <div class="cat-header">
+                    <div>
+                        <div class="pills"><span class="pill">Product Incentives PDF &middot; Page 3</span><span
+                                class="pill pill-period">Q1&ndash;Q4 Tabs (PDF ref: Q3)</span></div>
+                        <h2>Laygrow &amp; Nephrona-U</h2>
+                        <p>Select Q1, Q2, Q3, or Q4 below. Rewarded from the very first unit: Laygrow &#8377;5/kg,
+                            Nephrona-U &#8377;6/Ltr.</p>
+                    </div>
+                    <div class="cat-actions">
+                        <button type="button" class="btn btn-sm btn-danger-outline" data-reset-qtr="laygrow-neph">Clear
+                            Quarter</button>
+                        <button type="button" class="btn btn-sm btn-danger-outline" data-reset="laygrow-neph">Clear
+                            All</button>
+                    </div>
+                </div>
+                <div class="q-tabs" id="qtabs-laygrow-neph" role="tablist"></div>
+                <div class="calc-grid">
+                    <div>
+                        <div class="card">
+                            <h3 class="card-title" id="ln-card-title">Enter Quantities Sold</h3>
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="ln-laygrow">Laygrow (kg) &mdash; &#8377;5 per kg</label>
+                                    <input type="number" id="ln-laygrow" min="0" step="0.5" placeholder="e.g. 120">
+                                    <span class="hint">From the very first kg</span>
+                                </div>
+                                <div class="field">
+                                    <label for="ln-nephrona">Nephrona-U (Ltr) &mdash; &#8377;6 per Ltr</label>
+                                    <input type="number" id="ln-nephrona" min="0" step="0.5" placeholder="e.g. 80">
+                                    <span class="hint">From the very first Ltr</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">Official Rates</h3>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Unit</th>
+                                            <th class="num">Reward Rate</th>
+                                            <th>Minimum</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Laygrow</td>
+                                            <td>kg</td>
+                                            <td class="num tabular">&#8377;5 / kg</td>
+                                            <td>From 1st unit</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Nephrona-U</td>
+                                            <td>Ltr</td>
+                                            <td class="num tabular">&#8377;6 / Ltr</td>
+                                            <td>From 1st unit</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <aside class="result-panel status-idle" id="res-laygrow-neph" aria-live="polite"></aside>
+                </div>
+            </section>
+
+            <!-- ==================== 9. MANTOX / NUO / GUTSOL / HEP-ES ==================== -->
+            <section class="tab-panel" data-panel="mantox-combo" hidden>
+                <div class="cat-header">
+                    <div>
+                        <div class="pills"><span class="pill">Product Incentives PDF &middot; Page 3</span><span
+                                class="pill pill-period">Q1&ndash;Q4 Tabs (PDF ref: Q1 to Q3)</span></div>
+                        <h2>Mantox, Mantox NUO, Gutsol Powder &amp; Hepatotox-ES Powder</h2>
+                        <p>Select Q1, Q2, Q3, or Q4 below. Combined sales value qualifies for slabs + pro-rata above
+                            &#8377;4 Lakh.</p>
+                    </div>
+                    <div class="cat-actions">
+                        <button type="button" class="btn btn-sm btn-danger-outline" data-reset-qtr="mantox-combo">Clear
+                            Quarter</button>
+                        <button type="button" class="btn btn-sm btn-danger-outline" data-reset="mantox-combo">Clear
+                            All</button>
+                    </div>
+                </div>
+                <div class="q-tabs" id="qtabs-mantox-combo" role="tablist"></div>
+                <div class="calc-grid">
+                    <div>
+                        <div class="card">
+                            <h3 class="card-title" id="mx-card-title">Product Sales Values (&#8377;)</h3>
+                            <div class="form-grid">
+                                <div class="field"><label for="mx-mantox">Mantox (&#8377;)</label><input type="number"
+                                        id="mx-mantox" min="0" step="1000" placeholder="0"><span class="hint inr"
+                                        id="hint-mx-mantox"></span></div>
+                                <div class="field"><label for="mx-nuo">Mantox NUO (&#8377;)</label><input type="number"
+                                        id="mx-nuo" min="0" step="1000" placeholder="0"><span class="hint inr"
+                                        id="hint-mx-nuo"></span></div>
+                                <div class="field"><label for="mx-gutsol">Gutsol Powder (&#8377;)</label><input
+                                        type="number" id="mx-gutsol" min="0" step="1000" placeholder="0"><span
+                                        class="hint inr" id="hint-mx-gutsol"></span></div>
+                                <div class="field"><label for="mx-hep">Hepatotox-ES Powder (&#8377;)</label><input
+                                        type="number" id="mx-hep" min="0" step="1000" placeholder="0"><span
+                                        class="hint inr" id="hint-mx-hep"></span></div>
+                            </div>
+                            <div class="callout callout-info">If you already know the combined total for this quarter,
+                                simply enter it in any one box above.</div>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">Official Slab Table (Active Slab Highlighted)</h3>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Combined Sales Value Slab</th>
+                                            <th class="num">Reward (&#8377;)</th>
+                                            <th>Note</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="mx-slab-body"></tbody>
+                                </table>
+                            </div>
+                            <p style="font-size:12px; color:var(--ink-muted); margin:8px 0 0;">*** PDF Footnote: Above 4
+                                lacs Reward will be counting pro-rata basis
+                                (<code>&#8377;15,000 &times; Total &divide; &#8377;4,00,000</code>, i.e., 3.75%).</p>
+                        </div>
+                    </div>
+                    <aside class="result-panel status-idle" id="res-mantox-combo" aria-live="polite"></aside>
+                </div>
+            </section>
+
+            <!-- ==================== 10. EIGHT IS GREAT / DUS KA DUM ==================== -->
+            <section class="tab-panel" data-panel="eight-great" hidden>
+                <div class="cat-header">
+                    <div>
+                        <div class="pills"><span class="pill">Product Incentives PDF &middot; Page 3</span><span
+                                class="pill pill-period">Q1&ndash;Q4 Tabs &middot; Monthly</span></div>
+                        <h2>Eight is Great / Dus ka Dum</h2>
+                        <p>Select Q1, Q2, Q3, or Q4 below. Reward is calculated ONLY on extra sales above each
+                            month&rsquo;s budget (max &#8377;50,000/mo).</p>
+                    </div>
+                    <div class="cat-actions">
+                        <button type="button" class="btn btn-sm btn-danger-outline" data-reset-qtr="eight-great">Clear
+                            Quarter</button>
+                        <button type="button" class="btn btn-sm btn-danger-outline" data-reset="eight-great">Clear All
+                            Q1&ndash;Q4</button>
+                    </div>
+                </div>
+                <div class="q-tabs" id="qtabs-eight-great" role="tablist"></div>
+                <div class="calc-grid">
+                    <div>
+                        <div class="card">
+                            <h3 class="card-title" id="eg-card-title">Monthly Budget &amp; Actual Sales</h3>
+                            <div id="eg-months-container"></div>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">Official Slab Table (Extra Sales Above Monthly Budget)</h3>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Extra Sales Above Budget</th>
+                                            <th class="num">Reward (&#8377;)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="eg-slab-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <aside class="result-panel status-idle" id="res-eight-great" aria-live="polite"></aside>
+                </div>
+            </section>
+
+            <!-- ==================== 11. TEAM LEADER ==================== -->
+            <section class="tab-panel" data-panel="team-leader" hidden>
+                <div class="cat-header">
+                    <div>
+                        <div class="pills"><span class="pill">Applies Across Multiple PDFs</span><span
+                                class="pill pill-green">Max 150% of Team Average</span></div>
+                        <h2>Team Leader Incentive</h2>
+                        <p>Calculates maximum eligible incentive for team leaders (min 50% of team members must earn).
+                        </p>
+                    </div>
+                    <div class="cat-actions"><button type="button" class="btn btn-sm btn-danger-outline"
+                            data-reset="team-leader">Clear Section</button></div>
+                </div>
+                <div class="calc-grid">
+                    <div>
+                        <div class="card">
+                            <h3 class="card-title">
+                                <span>Team Member Incentives</span>
+                                <button type="button" class="btn btn-sm btn-primary" id="btnAddMember">+ Add
+                                    Member</button>
+                            </h3>
+                            <div class="form-grid" style="margin-bottom:12px;">
+                                <div class="field">
+                                    <label for="tl-scheme">Reference Scheme</label>
+                                    <select id="tl-scheme">
+                                        <option value="Volume Incentive">Volume Incentive (Max 150%, min 50% earning)
+                                        </option>
+                                        <option value="Group Incentive">Group Incentive (Max 150%, min 50% earning)
+                                        </option>
+                                        <option value="Thermogard (Powder)">Thermogard (Powder) (Max 150%, min 50%
+                                            earning)</option>
+                                        <option value="Thermogard (Liquid)">Thermogard (Liquid) (Max 150%, min 50%
+                                            earning)</option>
+                                        <option value="CRDX IR (Liquid)">CRDX IR (Liquid) (150%, min 50% earning)
+                                        </option>
+                                        <option value="CRDX IR (Powder)">CRDX IR (Powder) (Max 150%, min 50% earning)
+                                        </option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="tl-period">Quarter / Period</label>
+                                    <select id="tl-period">
+                                        <option value="Q1">Q1 (Apr–Jun)</option>
+                                        <option value="Q2">Q2 (Jul–Sep)</option>
+                                        <option value="Q3">Q3 (Oct–Dec)</option>
+                                        <option value="Q4">Q4 (Jan–Mar)</option>
+                                        <option value="Full Year">Full Year</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="tl-members-container"></div>
+                            <details>
+                                <summary>Quick paste member amounts (space or comma separated)</summary>
+                                <div style="display:flex; gap:8px; margin-top:8px;">
+                                    <input type="text" id="tl-paste" placeholder="e.g. 12000 8000 0 15000"
+                                        style="flex:1; padding:8px 10px; border:1.5px solid var(--border-strong); border-radius:var(--radius-sm);">
+                                    <button type="button" class="btn btn-primary" id="btnApplyPaste">Apply</button>
+                                </div>
+                            </details>
+                            <hr class="divider">
+                            <div class="form-grid">
+                                <label class="check-row" for="tl-mode-all">
+                                    <input type="radio" name="tl-mode" id="tl-mode-all" value="all" checked>
+                                    <div><strong>Total team members (All)</strong><span>Total &divide; all members
+                                            (incl. &#8377;0)</span></div>
+                                </label>
+                                <label class="check-row" for="tl-mode-earning">
+                                    <input type="radio" name="tl-mode" id="tl-mode-earning" value="earning">
+                                    <div><strong>Earning members only</strong><span>Total &divide; only members who
+                                            earned &gt; &#8377;0</span></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <aside class="result-panel status-idle" id="res-team-leader" aria-live="polite"></aside>
+                </div>
+            </section>
+
+            <!-- ==================== 12. OVERALL SUMMARY ==================== -->
+            <section class="tab-panel" data-panel="summary" hidden>
+                <div class="cat-header">
+                    <div>
+                        <div class="pills"><span class="pill pill-green">Live Dashboard</span><span class="pill"
+                                data-fy-pill>Any Year</span></div>
+                        <h2>Overall Incentive Summary</h2>
+                        <p>Quarter-by-quarter Volume vs. Group comparison (higher claimed each quarter), plus all
+                            product &amp; special totals.</p>
+                    </div>
+                    <div class="cat-actions"><button type="button" class="btn btn-sm btn-primary"
+                            id="btnPrintSummary">Print / Save PDF</button></div>
+                </div>
+                <div id="summary-content"></div>
+            </section>
+        </main>
+    </div>
+
+    <p class="footer-note">
+        Built from the official Regen Biocorps AHI (P) Ltd. incentive PDFs. Choose Q1, Q2, Q3, or Q4 inside any category
+        &mdash; works for any Financial Year. Confirm final disbursements with the company.
+    </p>
+
+    <script>
+        (() => {
+            "use strict";
+
+            /* -------------------- PDF Constants -------------------- */
+            const QUARTERS = [
+                { id: "Q1", months: ["April", "May", "June"], short: "Apr–Jun", weight: 22, paidIn: "Q3", yrOffset: 0 },
+                { id: "Q2", months: ["July", "August", "September"], short: "Jul–Sep", weight: 20, paidIn: "Q4", yrOffset: 0 },
+                { id: "Q3", months: ["October", "November", "December"], short: "Oct–Dec", weight: 26, paidIn: "Q1 (Next FY)", yrOffset: 0 },
+                { id: "Q4", months: ["January", "February", "March"], short: "Jan–Mar", weight: 32, paidIn: "Q2 (Next FY)", yrOffset: 1 }
+            ];
+
+            const VOLUME_SLABS = [
+                { id: 1, label: "Slab 1", min: 360000, max: 600000, rate: 1, focused: 50000, newOnly: true },
+                { id: 2, label: "Slab 2", min: 600000, max: 800000, rate: 1.25, focused: 140000, newOnly: false },
+                { id: 3, label: "Slab 3", min: 800000, max: 1200000, rate: 1.5, focused: 200000, newOnly: false }
+            ];
+
+            const FOCUSED_PRODUCTS = [
+                "COLIKIL-R", "COLIKIL-R POW", "CRDX-IR LIQ", "CRDX-IR POW",
+                "GUTSOL-LIQ", "GUTSOL-POW", "LAYGROW POW", "THERMOGARD LIQ", "THERMOGARD-POW"
+            ];
+
+            const GROUP_SLABS = [
+                { label: "40 – 50 Lakhs", base: 75000 },
+                { label: "50 – 60 Lakhs", base: 100000 },
+                { label: "60 – 70 Lakhs", base: 175000 },
+                { label: "70 – 80 Lakhs", base: 200000 },
+                { label: "80 – 90 Lakhs", base: 250000 },
+                { label: "90 – 100 Lakhs", base: 300000 },
+                { label: "Above ₹1 Crore", base: null }
+            ];
+
+            const GROUP_PRODUCTS = {
+                A: ["COLIKIL-R", "COLIKIL-R POW", "CRDX-IR LIQ", "CRDX-IR POW", "GUTSOL-LIQ", "GUTSOL-POW", "LAYGROW POW", "THERMOGARD LIQ", "THERMOGARD-POW", "NEPHRONA LIQ"],
+                B: ["HEPATOTOX-ES LIQUID", "IMMON POW", "IMMON LIQUID", "MANTOX POW", "MANTOX NUO POW"],
+                C: ["CRDX LIQ", "RESCURA-R LIQUID", "ENTREAT POW", "ENTREAT-O POW", "MYCURA-POW", "MYCURA-US POW", "HEPATOTOX - ES POWDER", "LINCSTIN-U POWDER"]
+            };
+
+            const PRODUCT_SCHEMES = {
+                "thermo-pow": {
+                    name: "Thermogard (Powder)", refLabel: "1 Apr – 31 Jul", refQ: [0, 1], unit: "kg", hasBonus: true, cap: null,
+                    tiers: [
+                        { name: "Tier 1", label: "701 kg & above", check: n => n > 700, rate: 7, fixed: 3100, min: 701 },
+                        { name: "Tier 2", label: "401 kg to 700 kg", check: n => n > 400 && n <= 700, rate: 5, fixed: 2100, min: 401 },
+                        { name: "Tier 3", label: "200 kg to 400 kg", check: n => n >= 200 && n <= 400, rate: 3, fixed: 1500, min: 200 }
+                    ]
+                },
+                "thermo-liq": {
+                    name: "Thermogard (Liquid)", refLabel: "1 Apr – 31 Jul", refQ: [0, 1], unit: "Ltr", hasBonus: true, cap: null,
+                    tiers: [
+                        { name: "Tier 1", label: "701 Ltr & above", check: n => n > 700, rate: 15, fixed: 3100, min: 701 },
+                        { name: "Tier 2", label: "401 Ltr to 700 Ltr", check: n => n > 400 && n <= 700, rate: 10, fixed: 2100, min: 401 },
+                        { name: "Tier 3", label: "200 Ltr to 400 Ltr", check: n => n >= 200 && n <= 400, rate: 7, fixed: 1500, min: 200 }
+                    ]
+                },
+                "crdx-liq": {
+                    name: "CRDX IR (Liquid)", refLabel: "Q1 & Q2", refQ: [0, 1], unit: "Ltr", hasBonus: true, cap: 75,
+                    tiers: [
+                        { name: "Tier 1", label: "51 Ltr to 75 Ltr", check: n => n > 50 && n <= 75, rate: 100, fixed: 3100, min: 51 },
+                        { name: "Tier 2", label: "31 Ltr to 50 Ltr", check: n => n > 30 && n <= 50, rate: 75, fixed: 2100, min: 31 },
+                        { name: "Tier 3", label: "20 Ltr to 30 Ltr", check: n => n >= 20 && n <= 30, rate: 50, fixed: 1500, min: 20 }
+                    ]
+                },
+                "crdx-pow": {
+                    name: "CRDX IR (Powder)", refLabel: "Q3 & Q4", refQ: [2, 3], unit: "kg", hasBonus: true, cap: null,
+                    tiers: [
+                        { name: "Tier 1", label: "401 kg & above", check: n => n > 400, rate: 20, fixed: 3100, min: 401 },
+                        { name: "Tier 2", label: "201 kg to 400 kg", check: n => n > 200 && n <= 400, rate: 15, fixed: 2100, min: 201 },
+                        { name: "Tier 3", label: "101 kg to 200 kg", check: n => n > 100 && n <= 200, rate: 10, fixed: 1100, min: 101 }
+                    ]
+                },
+                "colikil-pow": {
+                    name: "Colikil R (Powder)", refLabel: "Q3 & Q4", refQ: [2, 3], unit: "kg", hasBonus: false, cap: 300,
+                    tiers: [
+                        { name: "Tier 1", label: "201 kg to 300 kg", check: n => n > 200 && n <= 300, rate: 10, fixed: 0, min: 201 },
+                        { name: "Tier 2", label: "101 kg to 200 kg", check: n => n > 100 && n <= 200, rate: 7.5, fixed: 0, min: 101 },
+                        { name: "Tier 3", label: "1 kg to 100 kg", check: n => n >= 1 && n <= 100, rate: 5, fixed: 0, min: 1 }
+                    ]
+                }
+            };
+
+            const MANTOX_SLABS = [
+                { label: "Above ₹4 Lakh", check: x => x > 400000, reward: "₹15,000 + pro-rata", note: "₹15,000 × (Sales ÷ ₹4,00,000)" },
+                { label: "Above ₹3 Lakh to ₹4 Lakh", check: x => x > 300000 && x <= 400000, reward: "₹10,000", note: "Fixed slab reward" },
+                { label: "Above ₹2 Lakh to ₹3 Lakh", check: x => x > 200000 && x <= 300000, reward: "₹5,000", note: "Fixed slab reward" }
+            ];
+
+            const EIGHT_GREAT_SLABS = [
+                { label: "Above ₹40 Lakh to ₹50 Lakh (and > ₹50L cap)", min: 4000000, max: Infinity, reward: 50000 },
+                { label: "Above ₹30 Lakh to ₹40 Lakh", min: 3000000, max: 4000000, reward: 35000 },
+                { label: "Above ₹20 Lakh to ₹30 Lakh", min: 2000000, max: 3000000, reward: 25000 },
+                { label: "Above ₹15 Lakh to ₹20 Lakh", min: 1500000, max: 2000000, reward: 16000 },
+                { label: "Above ₹10 Lakh to ₹15 Lakh", min: 1000000, max: 1500000, reward: 11000 },
+                { label: "Above ₹8 Lakh to ₹10 Lakh", min: 800000, max: 1000000, reward: 10000 }
+            ];
+
+            const TAB_TITLES = {
+                "volume": "Volume Incentive",
+                "group": "Group Incentive",
+                "thermo-pow": "Thermogard (Powder)",
+                "thermo-liq": "Thermogard (Liquid)",
+                "crdx-liq": "CRDX IR (Liquid)",
+                "crdx-pow": "CRDX IR (Powder)",
+                "colikil-pow": "Colikil R (Powder)",
+                "laygrow-neph": "Laygrow & Nephrona-U",
+                "mantox-combo": "Mantox / NUO / Gutsol / Hep-ES",
+                "eight-great": "Eight is Great / Dus ka Dum",
+                "team-leader": "Team Leader Incentive",
+                "summary": "Overall Summary"
+            };
+
+            const STORE_KEY = "regen_incentive_calc_v4";
+
+            /* -------------------- State (Per Year + Per Quarter) -------------------- */
+            const emptyVolQ = () => ({
+                target: "", newTerritory: false, customTargets: false,
+                months: Array.from({ length: 3 }, () => ({ sales: "", returns: "", focused: "", pay: "1", target: "" }))
+            });
+            const emptyGrpQ = () => ({ target: "", a: "", b: "", c: "", cn: "", gr: "", inst: "", pay: "1" });
+            const emptyProd = () => ({ qIdx: 0, qQty: ["", "", "", ""], top: false, team: false });
+            const emptyEgQ = () => ({ months: Array.from({ length: 3 }, () => ({ budget: "", actual: "" })) });
+
+            const defaultYearData = () => ({
+                volume: { qIdx: 0, quarters: Array.from({ length: 4 }, emptyVolQ) },
+                group: { qIdx: 0, yearlyTarget: "", strictShare: false, quarters: Array.from({ length: 4 }, emptyGrpQ) },
+                products: Object.fromEntries(Object.keys(PRODUCT_SCHEMES).map(k => [k, emptyProd()])),
+                laygrowNeph: { qIdx: 0, quarters: Array.from({ length: 4 }, () => ({ laygrow: "", nephrona: "" })) },
+                mantox: { qIdx: 0, quarters: Array.from({ length: 4 }, () => ({ mantox: "", nuo: "", gutsol: "", hep: "" })) },
+                eightGreat: { qIdx: 0, quarters: Array.from({ length: 4 }, emptyEgQ) },
+                teamLeader: {
+                    scheme: "Volume Incentive", period: "Q1", mode: "all",
+                    members: [{ name: "Member 1", amount: "" }, { name: "Member 2", amount: "" }, { name: "Member 3", amount: "" }, { name: "Member 4", amount: "" }]
+                }
+            });
+
+            function mergeYearData(raw) {
+                const d = defaultYearData();
+                if (!raw || typeof raw !== "object") return d;
+                return {
+                    volume: {
+                        qIdx: raw.volume?.qIdx ?? 0,
+                        quarters: d.volume.quarters.map((q, qi) => ({
+                            ...q, ...(raw.volume?.quarters?.[qi] || {}),
+                            months: q.months.map((m, mi) => ({ ...m, ...(raw.volume?.quarters?.[qi]?.months?.[mi] || {}) }))
+                        }))
+                    },
+                    group: {
+                        qIdx: raw.group?.qIdx ?? 0,
+                        yearlyTarget: raw.group?.yearlyTarget ?? "",
+                        strictShare: !!raw.group?.strictShare,
+                        quarters: d.group.quarters.map((q, qi) => ({ ...q, ...(raw.group?.quarters?.[qi] || {}) }))
+                    },
+                    products: Object.fromEntries(Object.keys(d.products).map(k => {
+                        const p = raw.products?.[k] || {};
+                        return [k, { ...d.products[k], ...p, qQty: d.products[k].qQty.map((v, i) => p.qQty?.[i] ?? v) }];
+                    })),
+                    laygrowNeph: {
+                        qIdx: raw.laygrowNeph?.qIdx ?? 0,
+                        quarters: d.laygrowNeph.quarters.map((q, qi) => ({ ...q, ...(raw.laygrowNeph?.quarters?.[qi] || {}) }))
+                    },
+                    mantox: {
+                        qIdx: raw.mantox?.qIdx ?? 0,
+                        quarters: d.mantox.quarters.map((q, qi) => ({ ...q, ...(raw.mantox?.quarters?.[qi] || {}) }))
+                    },
+                    eightGreat: {
+                        qIdx: raw.eightGreat?.qIdx ?? 0,
+                        quarters: d.eightGreat.quarters.map((q, qi) => ({
+                            months: q.months.map((m, mi) => ({ ...m, ...(raw.eightGreat?.quarters?.[qi]?.months?.[mi] || {}) }))
+                        }))
+                    },
+                    teamLeader: {
+                        ...d.teamLeader, ...(raw.teamLeader || {}),
+                        members: Array.isArray(raw.teamLeader?.members) && raw.teamLeader.members.length ? raw.teamLeader.members : d.teamLeader.members
+                    }
+                };
+            }
+
+            let app = (() => {
+                try {
+                    const p = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+                    if (p && typeof p === "object") {
+                        return {
+                            activeTab: TAB_TITLES[p.activeTab] ? p.activeTab : "volume",
+                            fyMode: p.fyMode === "custom" ? "custom" : "generic",
+                            fyStartYear: Number.isInteger(p.fyStartYear) ? p.fyStartYear : new Date().getFullYear(),
+                            years: p.years && typeof p.years === "object" ? p.years : {}
+                        };
+                    }
+                } catch { /* ignore */ }
+                return { activeTab: "volume", fyMode: "generic", fyStartYear: new Date().getFullYear(), years: {} };
+            })();
+
+            const yearKey = () => app.fyMode === "custom" ? `FY${app.fyStartYear}` : "generic";
+            let state = mergeYearData(app.years[yearKey()]);
+
+            function saveApp() {
+                try {
+                    app.years[yearKey()] = state;
+                    localStorage.setItem(STORE_KEY, JSON.stringify(app));
+                } catch { /* ignore */ }
+            }
+
+            /* -------------------- Helpers -------------------- */
+            const $ = id => document.getElementById(id);
+            const num = val => { const n = parseFloat(val); return Number.isFinite(n) && n > 0 ? n : 0; };
+            const fmtINR = n => "₹" + Math.round(n).toLocaleString("en-IN");
+            const fmtINRDec = n => "₹" + n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+            const fmtCompact = n => {
+                if (!n) return "";
+                if (n >= 1e7) return "= ₹" + (n / 1e7).toFixed(2).replace(/\.00$/, "") + " Cr";
+                if (n >= 1e5) return "= ₹" + (n / 1e5).toFixed(2).replace(/\.00$/, "") + " Lakh";
+                if (n >= 1e3) return "= ₹" + (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K";
+                return "";
+            };
+            const fmtBadge = n => n >= 1e5 ? "₹" + (n / 1e5).toFixed(1).replace(/\.0$/, "") + "L" : n >= 1000 ? "₹" + (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : fmtINR(n);
+            const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+            function fyDisplay() {
+                if (app.fyMode !== "custom") return "Any Year";
+                const y = app.fyStartYear;
+                return `F.Y. ${y}–${String((y + 1) % 100).padStart(2, "0")}`;
+            }
+
+            function qShort(q) {
+                if (app.fyMode !== "custom") return q.short;
+                return `${q.short} ${app.fyStartYear + q.yrOffset}`;
+            }
+
+            function mName(q, mi) {
+                const base = q.months[mi];
+                if (app.fyMode !== "custom") return base;
+                return `${base} ${app.fyStartYear + q.yrOffset}`;
+            }
+
+            function setHint(id, val) {
+                const el = $(id);
+                if (el) el.textContent = fmtCompact(num(val));
+            }
+
+            function setBadge(id, amount, warn = false) {
+                const el = $("badge-" + id);
+                if (!el) return;
+                if (amount > 0) {
+                    el.textContent = fmtBadge(amount);
+                    el.className = "nav-badge tabular" + (warn ? " warn" : "");
+                } else {
+                    el.textContent = "";
+                    el.className = "nav-badge zero tabular";
+                }
+            }
+
+            function renderQTabs(containerId, scope, activeIdx, vals, unitFmt = fmtBadge, extraSub = null, refQs = []) {
+                $(containerId).innerHTML = QUARTERS.map((q, qi) => {
+                    const val = vals[qi] || 0;
+                    const sub = extraSub ? extraSub(q) : qShort(q);
+                    const dot = refQs.includes(qi) ? `<span class="q-tab-ref-dot" title="Original PDF reference quarter"></span>` : "";
+                    return `<button type="button" class="q-tab ${qi === activeIdx ? "active" : ""}" role="tab" aria-selected="${qi === activeIdx}" data-qscope="${scope}" data-qi="${qi}">
+            <span class="q-tab-text"><strong>${q.id}${dot}</strong><span>${esc(sub)}</span></span>
+            <span class="q-tab-val tabular ${val > 0 ? "" : "empty"}">${val > 0 ? unitFmt(val) : ""}</span>
+          </button>`;
+                }).join("");
+            }
+
+            function renderFyMiniBox(title, qVals, activeIdx, totalVal, fmt = fmtINR) {
+                return `<div class="fy-summary-box">
+          <h5>${esc(title)} &middot; ${esc(fyDisplay())}</h5>
+          <div class="fy-mini-grid">
+            ${QUARTERS.map((q, qi) => `<div class="fy-mini-cell ${qi === activeIdx ? "cur" : ""}"><span>${q.id}</span><strong class="tabular">${qVals[qi] > 0 ? fmtBadge(qVals[qi]) : "—"}</strong></div>`).join("")}
+          </div>
+          <div class="fy-mini-total"><span>Full-Year Total</span><span class="tabular">${fmt(totalVal)}</span></div>
+        </div>`;
+            }
+
+            function renderResultPanel(id, { status, kicker, amount, sub, rows = [], callouts = [], extraHtml = "" }) {
+                const el = $(id);
+                if (!el) return;
+                el.className = `result-panel status-${status}`;
+                el.innerHTML = `
+          <div class="result-hero">
+            <div class="result-kicker">${esc(kicker)}</div>
+            <div class="result-amount tabular">${esc(amount)}</div>
+            <div class="result-sub">${esc(sub)}</div>
+          </div>
+          <div class="result-body">
+            ${rows.length ? `<ul class="kv-list">${rows.map(r => `<li><span class="kv-key">${r.k}</span><span class="kv-val tabular ${r.cls || ""}">${r.v}</span></li>`).join("")}</ul>` : ""}
+            ${extraHtml}
+            ${callouts.map(c => `<div class="callout callout-${c.type || "info"}">${c.html}</div>`).join("")}
+          </div>`;
+            }
+
+            function updateFyHeaders() {
+                const isCustom = app.fyMode === "custom";
+                $("fyMode").value = app.fyMode;
+                $("fyStartYear").hidden = !isCustom;
+                $("fyStartYear").value = app.fyStartYear;
+                const fy = fyDisplay();
+                $("fyLabelBadge").textContent = isCustom ? `(${fy})` : "";
+                $("headerSubtitle").textContent = `Incentive Calculator · Q1 to Q4 · ${fy}`;
+                document.querySelectorAll("[data-fy-pill]").forEach(el => {
+                    el.textContent = isCustom ? `${fy} · Q1–Q4` : "Any Year · Q1–Q4";
+                });
+            }
+
+            /* -------------------- Static & View Builders -------------------- */
+            function initStaticLists() {
+                $("vol-focused-chips").innerHTML = FOCUSED_PRODUCTS.map(p => `<span class="prod-chip grp-a">${esc(p)}</span>`).join("");
+                $("grp-a-chips").innerHTML = GROUP_PRODUCTS.A.map(p => `<span class="prod-chip grp-a">${esc(p)}</span>`).join("");
+                $("grp-b-chips").innerHTML = GROUP_PRODUCTS.B.map(p => `<span class="prod-chip grp-b">${esc(p)}</span>`).join("");
+                $("grp-c-chips").innerHTML = GROUP_PRODUCTS.C.map(p => `<span class="prod-chip grp-c">${esc(p)}</span>`).join("");
+            }
+
+            function renderVolumeForm() {
+                const qi = state.volume.qIdx;
+                const q = QUARTERS[qi];
+                const qd = state.volume.quarters[qi];
+
+                $("vol-settings-title").textContent = `${q.id} (${qShort(q)}) — Territory & Target Settings`;
+                $("vol-months-title").textContent = `${q.id} Monthly Sales Entries (Paid in ${q.paidIn})`;
+                $("vol-target").value = qd.target;
+                $("vol-new-territory").checked = qd.newTerritory;
+                $("vol-custom-targets").checked = qd.customTargets;
+
+                $("vol-months-container").innerHTML = qd.months.map((m, mi) => `
+          <div class="month-card">
+            <div class="month-card-head">
+              <h4>Month ${mi + 1}: ${esc(mName(q, mi))}</h4>
+              <span class="month-mini-result tabular" id="vol-mini-${mi}">No sales entered</span>
+            </div>
+            <div class="form-grid">
+              ${qd.customTargets ? `
+                <div class="field">
+                  <label for="vol-mt-${mi}">Month Target (&#8377;)</label>
+                  <input type="number" id="vol-mt-${mi}" min="0" step="1000" value="${esc(m.target)}" placeholder="${esc(qd.target || "e.g. 600000")}" data-vol-m="${mi}" data-vol-f="target">
+                  <span class="hint inr" id="hint-vol-mt-${mi}"></span>
+                </div>` : ""}
+              <div class="field">
+                <label for="vol-ms-${mi}">Total Sales (&#8377;)</label>
+                <input type="number" id="vol-ms-${mi}" min="0" step="1000" value="${esc(m.sales)}" placeholder="0" data-vol-m="${mi}" data-vol-f="sales">
+                <span class="hint inr" id="hint-vol-ms-${mi}"></span>
+              </div>
+              <div class="field">
+                <label for="vol-mr-${mi}">Goods Return (&#8377;) &mdash; 2&times; deducted</label>
+                <input type="number" id="vol-mr-${mi}" min="0" step="500" value="${esc(m.returns)}" placeholder="0" data-vol-m="${mi}" data-vol-f="returns">
+                <span class="hint inr" id="hint-vol-mr-${mi}"></span>
+              </div>
+              <div class="field">
+                <label for="vol-mf-${mi}">New &amp; Focused Sales (&#8377;)</label>
+                <input type="number" id="vol-mf-${mi}" min="0" step="1000" value="${esc(m.focused)}" placeholder="0" data-vol-m="${mi}" data-vol-f="focused">
+                <span class="hint inr" id="hint-vol-mf-${mi}"></span>
+              </div>
+              <div class="field">
+                <label for="vol-mp-${mi}">Payment Collection</label>
+                <select id="vol-mp-${mi}" data-vol-m="${mi}" data-vol-f="pay">
+                  <option value="1" ${m.pay === "1" ? "selected" : ""}>Within 60 days (100%)</option>
+                  <option value="0.8" ${m.pay === "0.8" ? "selected" : ""}>61 to 75 days (80%)</option>
+                  <option value="0.7" ${m.pay === "0.7" ? "selected" : ""}>76 to 89 days (70%)</option>
+                  <option value="0" ${m.pay === "0" ? "selected" : ""}>After 90 days (0%)</option>
+                </select>
+                <span class="hint">Against eligible sales</span>
+              </div>
+            </div>
+            <div class="hint" id="vol-detail-${mi}" style="margin-top:6px;"></div>
+          </div>`).join("");
+            }
+
+            function renderGroupForm() {
+                const qi = state.group.qIdx;
+                const q = QUARTERS[qi];
+                const qd = state.group.quarters[qi];
+                $("grp-budget-title").textContent = `Yearly Budget & ${q.id} Target (${q.weight}% Weightage)`;
+                $("grp-qt-label").textContent = `${q.id} Quarter Target (₹)`;
+                $("grp-sales-title").textContent = `${q.id} (${qShort(q)}) Sales by Product Group & Deductions`;
+                $("grp-bd-title").textContent = `${q.id} Group-Wise Achievement Breakdown`;
+                $("grp-slab-qcol").textContent = `${q.id} Share (${q.weight}%)`;
+
+                $("grp-yearly-target").value = state.group.yearlyTarget;
+                $("grp-qtr-target").value = qd.target;
+                $("grp-a").value = qd.a;
+                $("grp-b").value = qd.b;
+                $("grp-c").value = qd.c;
+                $("grp-cn").value = qd.cn;
+                $("grp-gr").value = qd.gr;
+                $("grp-inst").value = qd.inst;
+                $("grp-pay").value = qd.pay;
+                $("grp-strict-share").checked = state.group.strictShare;
+            }
+
+            function renderProductForm(key) {
+                const cfg = PRODUCT_SCHEMES[key];
+                const st = state.products[key];
+                const qi = st.qIdx;
+                const q = QUARTERS[qi];
+                const bonusHtml = cfg.hasBonus ? `
+          <hr class="divider">
+          <div style="font-size:12.8px; font-weight:700; color:var(--ink-soft); margin-bottom:8px;">Optional Bonuses (Per PDF)</div>
+          <div class="form-grid">
+            <label class="check-row" for="prod-top-${key}">
+              <input type="checkbox" id="prod-top-${key}" ${st.top ? "checked" : ""} data-prod-key="${key}" data-prod-field="top">
+              <div><strong>Top Performer Bonus (+&#8377;2,500)</strong><span>Top performer bonus on top of earnings</span></div>
+            </label>
+            <label class="check-row" for="prod-team-${key}">
+              <input type="checkbox" id="prod-team-${key}" ${st.team ? "checked" : ""} data-prod-key="${key}" data-prod-field="team">
+              <div><strong>Team Incentive (+&#8377;2,000)</strong><span>Team collectively exceeded individual target</span></div>
+            </label>
+          </div>
+          <div class="callout callout-info">
+            <strong>Team Leader Rule:</strong> Max 150% of team average (min 50% earning).
+            <button type="button" class="btn btn-sm" style="margin-left:6px;" data-go-tl="${esc(cfg.name)}">Open Team Leader</button>
+          </div>` : "";
+
+                $("mount-" + key).innerHTML = `
+          <div class="card">
+            <h3 class="card-title">${q.id} (${esc(qShort(q))}) &mdash; ${esc(cfg.name)}</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="prod-qty-${key}">${q.id} Quantity Sold (${cfg.unit})</label>
+                <input type="number" id="prod-qty-${key}" min="0" step="0.5" value="${esc(st.qQty[qi])}" placeholder="Enter ${cfg.unit} for ${q.id}" data-prod-qkey="${key}" data-prod-qi="${qi}">
+                <span class="hint">Original PDF reference window: ${esc(cfg.refLabel)}. All entered quarters combine into the tier.</span>
+              </div>
+            </div>
+            ${bonusHtml}
+          </div>
+          <div class="card">
+            <h3 class="card-title">Official Tier Table (Active Tier Highlighted)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Tier</th><th>Quantity Range</th><th class="num">Rate per ${cfg.unit}</th><th class="num">Fixed Bonus</th></tr></thead>
+                <tbody id="prod-tiers-${key}"></tbody>
+              </table>
+            </div>
+            ${cfg.cap ? `<div class="callout callout-warn"><strong>PDF Range Note:</strong> Stated limit is ${cfg.cap} ${cfg.unit}. Above ${cfg.cap} ${cfg.unit}, reference figures are shown to confirm with the company.</div>` : ""}
+          </div>`;
+            }
+
+            function renderLaygrowForm() {
+                const qi = state.laygrowNeph.qIdx;
+                const q = QUARTERS[qi];
+                const qd = state.laygrowNeph.quarters[qi];
+                $("ln-card-title").textContent = `${q.id} (${qShort(q)}) — Quantities Sold`;
+                $("ln-laygrow").value = qd.laygrow;
+                $("ln-nephrona").value = qd.nephrona;
+            }
+
+            function renderMantoxForm() {
+                const qi = state.mantox.qIdx;
+                const q = QUARTERS[qi];
+                const qd = state.mantox.quarters[qi];
+                $("mx-card-title").textContent = `${q.id} (${qShort(q)}) — Product Sales Values (₹)`;
+                $("mx-mantox").value = qd.mantox;
+                $("mx-nuo").value = qd.nuo;
+                $("mx-gutsol").value = qd.gutsol;
+                $("mx-hep").value = qd.hep;
+            }
+
+            function renderEightGreatForm() {
+                const qi = state.eightGreat.qIdx;
+                const q = QUARTERS[qi];
+                const qd = state.eightGreat.quarters[qi];
+                $("eg-card-title").textContent = `${q.id} (${qShort(q)}) — Monthly Budget & Actual Sales`;
+                $("eg-months-container").innerHTML = qd.months.map((m, mi) => `
+          <div class="month-card">
+            <div class="month-card-head">
+              <h4>Month ${mi + 1}: ${esc(mName(q, mi))}</h4>
+              <span class="month-mini-result tabular" id="eg-mini-${mi}">Not entered</span>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="eg-mb-${mi}">Monthly Budget (&#8377;)</label>
+                <input type="number" id="eg-mb-${mi}" min="0" step="10000" value="${esc(m.budget)}" placeholder="e.g. 1000000" data-eg-m="${mi}" data-eg-f="budget">
+                <span class="hint inr" id="hint-eg-mb-${mi}"></span>
+              </div>
+              <div class="field">
+                <label for="eg-ma-${mi}">Actual Monthly Sales (&#8377;)</label>
+                <input type="number" id="eg-ma-${mi}" min="0" step="10000" value="${esc(m.actual)}" placeholder="e.g. 2200000" data-eg-m="${mi}" data-eg-f="actual">
+                <span class="hint inr" id="hint-eg-ma-${mi}"></span>
+              </div>
+            </div>
+            <div class="hint" id="eg-detail-${mi}" style="margin-top:6px;"></div>
+          </div>`).join("");
+            }
+
+            function renderTeamMembers() {
+                $("tl-members-container").innerHTML = state.teamLeader.members.map((m, i) => `
+          <div class="member-row">
+            <input type="text" value="${esc(m.name)}" placeholder="Member ${i + 1}" aria-label="Member ${i + 1} name" data-tl-i="${i}" data-tl-f="name">
+            <input type="number" min="0" step="100" value="${esc(m.amount)}" placeholder="Incentive (₹)" aria-label="Member ${i + 1} incentive" data-tl-i="${i}" data-tl-f="amount">
+            <button type="button" class="btn btn-sm btn-danger-outline" data-tl-del="${i}" ${state.teamLeader.members.length <= 1 ? "disabled" : ""} aria-label="Remove member">&times;</button>
+          </div>`).join("");
+            }
+
+            /* -------------------- Calculations -------------------- */
+            const getVolumeSlab = s => s > 1200000 ? 4 : s >= 800000 ? 3 : s >= 600000 ? 2 : s >= 360000 ? 1 : 0;
+            const getVolumeTargetSlab = t => t >= 800000 ? 3 : t >= 600000 ? 2 : t >= 360000 ? 1 : 0;
+
+            function evalVolumeQuarter(qd) {
+                const gTarget = num(qd.target);
+                let qTotal = 0, active = 0, warn = false;
+                const details = qd.months.map(m => {
+                    const sales = num(m.sales), ret = num(m.returns), focused = num(m.focused), pay = parseFloat(m.pay);
+                    const mTarget = qd.customTargets && m.target !== "" ? num(m.target) : gTarget;
+                    const tSlab = getVolumeTargetSlab(mTarget);
+                    if (!sales) return { sales: 0, earned: 0, reason: "", isWarn: false, net: 0, rate: 0, pay, mTarget };
+                    active++;
+                    const net = Math.max(0, sales - 2 * ret);
+                    const sId = getVolumeSlab(net);
+                    if (sId === 0) return { sales, earned: 0, reason: "below ₹3.60 Lakh", isWarn: false, net, rate: 0, pay, mTarget };
+                    if (sId === 4) { warn = true; return { sales, earned: 0, reason: `PDF lists rates up to ₹12L (ref 1.5% = ${fmtINR(net * 0.015 * pay)})`, isWarn: true, net, rate: 1.5, pay, mTarget }; }
+                    const slab = VOLUME_SLABS[sId - 1];
+                    if (slab.newOnly && !qd.newTerritory) return { sales, earned: 0, reason: "1% slab is only for New Territories (< 1 yr)", isWarn: false, net, rate: 0, pay, mTarget };
+                    if (mTarget > 0 && sId < tSlab) return { sales, earned: 0, reason: `Slab ${sId} is below target Slab ${tSlab} (Rule #9)`, isWarn: false, net, rate: 0, pay, mTarget };
+                    if (focused < slab.focused) return { sales, earned: 0, reason: `focused sales need min ${fmtINR(slab.focused)}`, isWarn: false, net, rate: 0, pay, mTarget };
+                    const earned = net * (slab.rate / 100) * pay;
+                    if (!mTarget) warn = true;
+                    qTotal += earned;
+                    return { sales, ret, earned, reason: "", isWarn: false, net, rate: slab.rate, pay, mTarget };
+                });
+                return { qTotal, active, warn, details };
+            }
+
+            function calcVolume() {
+                const allRes = state.volume.quarters.map(evalVolumeQuarter);
+                const qTotals = allRes.map(r => r.qTotal);
+                const fyTotal = qTotals.reduce((a, b) => a + b, 0);
+                const qi = state.volume.qIdx;
+                const q = QUARTERS[qi];
+                const qd = state.volume.quarters[qi];
+                const cur = allRes[qi];
+
+                renderQTabs("vol-qtabs", "volume", qi, qTotals);
+                setHint("hint-vol-target", qd.target);
+
+                const rows = [];
+                cur.details.forEach((d, mi) => {
+                    setHint(`hint-vol-ms-${mi}`, qd.months[mi].sales);
+                    setHint(`hint-vol-mr-${mi}`, qd.months[mi].returns);
+                    setHint(`hint-vol-mf-${mi}`, qd.months[mi].focused);
+                    if (qd.customTargets) setHint(`hint-vol-mt-${mi}`, qd.months[mi].target);
+
+                    const mini = $(`vol-mini-${mi}`), det = $(`vol-detail-${mi}`);
+                    if (!d.sales) {
+                        mini.textContent = "No sales entered"; mini.className = "month-mini-result tabular"; det.textContent = "";
+                        rows.push({ k: mName(q, mi), v: "—" });
+                    } else if (d.reason) {
+                        mini.textContent = d.isWarn ? "Verify (>₹12L)" : "₹0 (Not qualified)";
+                        mini.className = "month-mini-result tabular " + (d.isWarn ? "warn" : "bad");
+                        det.innerHTML = `<span style="color:${d.isWarn ? "var(--amber)" : "var(--danger)"};font-weight:600;">${esc(d.reason)}</span>`;
+                        rows.push({ k: `${q.months[mi]} (${d.isWarn ? ">₹12L" : "Not qualified"})`, v: "₹0", cls: d.isWarn ? "warn" : "bad" });
+                    } else {
+                        mini.textContent = fmtINR(d.earned); mini.className = "month-mini-result tabular ok";
+                        det.innerHTML = `Net: <strong>${fmtINR(d.net)}</strong>${d.ret ? ` (less 2×${fmtINR(d.ret)})` : ""} &times; ${d.rate}% &times; ${d.pay * 100}% = <strong>${fmtINR(d.earned)}</strong>`;
+                        rows.push({ k: `${q.months[mi]} (${d.rate}% × ${d.pay * 100}%)`, v: fmtINR(d.earned), cls: "ok" });
+                    }
+                });
+
+                const callouts = [];
+                if (cur.active > 0 && !num(qd.target) && !qd.customTargets) {
+                    callouts.push({ type: "warn", html: "<strong>Enter Monthly Target</strong> to verify Rule #9 (cannot avail slab below target)." });
+                }
+                if (cur.active > 0) callouts.push({ type: "info", html: `<strong>Disbursement:</strong> ${q.id} incentive is paid in <strong>${q.paidIn}</strong>.` });
+
+                renderResultPanel("res-volume", {
+                    status: cur.active === 0 ? "idle" : cur.qTotal > 0 ? (cur.warn ? "warn" : "ok") : (cur.warn ? "warn" : "bad"),
+                    kicker: `Volume Incentive · ${q.id} (${qShort(q)})`,
+                    amount: fmtINR(cur.qTotal),
+                    sub: cur.active === 0 ? "Enter monthly sales for this quarter" : `${cur.active} month(s) entered · Paid in ${q.paidIn}`,
+                    rows,
+                    extraHtml: renderFyMiniBox("All Quarters Summary", qTotals, qi, fyTotal),
+                    callouts
+                });
+
+                setBadge("volume", fyTotal, allRes.some(r => r.warn) && fyTotal > 0);
+                return { total: fyTotal, qTotals };
+            }
+
+            function getGroupStake(yt) {
+                if (yt > 10000000) return { stake: yt * 0.03, idx: 6 };
+                if (yt >= 9000000) return { stake: 300000, idx: 5 };
+                if (yt >= 8000000) return { stake: 250000, idx: 4 };
+                if (yt >= 7000000) return { stake: 200000, idx: 3 };
+                if (yt >= 6000000) return { stake: 175000, idx: 2 };
+                if (yt >= 5000000) return { stake: 100000, idx: 1 };
+                if (yt >= 4000000) return { stake: 75000, idx: 0 };
+                return { stake: 0, idx: -1 };
+            }
+
+            function evalGroupQuarter(qi) {
+                const g = state.group, yt = num(g.yearlyTarget), q = QUARTERS[qi], qd = g.quarters[qi];
+                const { stake, idx } = getGroupStake(yt);
+                const qt = num(qd.target), a = num(qd.a), b = num(qd.b), c = num(qd.c);
+                const cn = num(qd.cn), gr = num(qd.gr), inst = num(qd.inst), pay = parseFloat(qd.pay);
+                const gross = a + b + c, net = gross - cn - inst - 2 * gr;
+                const qBase = stake * q.weight / 100;
+                const short = [];
+                if (qt > 0) {
+                    if (a < qt * 0.20) short.push({ key: "A", req: qt * 0.20, sale: a });
+                    if (b < qt * 0.58) short.push({ key: "B", req: qt * 0.58, sale: b });
+                    if (c < qt * 0.22) short.push({ key: "C", req: qt * 0.22, sale: c });
+                }
+                const active = yt > 0 && qt > 0;
+                const targetMet = net >= qt;
+                let earned = active && stake > 0 && targetMet ? qBase * pay : 0;
+                let warn = false;
+                if (active && stake > 0 && targetMet) {
+                    if (g.strictShare && short.length) earned = 0;
+                    else if (short.length) warn = true;
+                }
+                return { stake, idx, qt, a, b, c, cn, gr, inst, pay, gross, net, qBase, short, active, targetMet, earned, warn };
+            }
+
+            function calcGroup() {
+                const allRes = [0, 1, 2, 3].map(evalGroupQuarter);
+                const qTotals = allRes.map(r => r.earned);
+                const fyTotal = qTotals.reduce((a, b) => a + b, 0);
+                const qi = state.group.qIdx, q = QUARTERS[qi], cur = allRes[qi];
+                const yt = num(state.group.yearlyTarget);
+
+                renderQTabs("grp-qtabs", "group", qi, qTotals, fmtBadge, qr => `${qr.weight}% · ${qShort(qr)}`);
+                setHint("hint-grp-yt", state.group.yearlyTarget);
+                setHint("hint-grp-qt", state.group.quarters[qi].target);
+                setHint("hint-grp-a", state.group.quarters[qi].a);
+                setHint("hint-grp-b", state.group.quarters[qi].b);
+                setHint("hint-grp-c", state.group.quarters[qi].c);
+                setHint("hint-grp-cn", state.group.quarters[qi].cn);
+                setHint("hint-grp-gr", state.group.quarters[qi].gr);
+
+                // Helpers
+                $("grp-qt-helpers").innerHTML = yt > 0 ? `
+          <button type="button" class="btn btn-sm" id="btnQtEq">Use Yearly ÷ 4 (${fmtINR(Math.round(yt / 4))})</button>
+          <button type="button" class="btn btn-sm" id="btnQtWt">Use Yearly × ${q.weight}% (${fmtINR(Math.round(yt * q.weight / 100))})</button>` : "";
+                if ($("btnQtEq")) {
+                    $("btnQtEq").onclick = () => { state.group.quarters[qi].target = String(Math.round(yt / 4)); $("grp-qtr-target").value = state.group.quarters[qi].target; updateAll(); };
+                    $("btnQtWt").onclick = () => { state.group.quarters[qi].target = String(Math.round(yt * q.weight / 100)); $("grp-qtr-target").value = state.group.quarters[qi].target; updateAll(); };
+                }
+
+                // Breakdown table
+                const grpDefs = [
+                    { key: "A", pct: 20, sale: cur.a, req: cur.qt * 0.20, compulsory: true },
+                    { key: "B", pct: 58, sale: cur.b, req: cur.qt * 0.58, compulsory: false },
+                    { key: "C", pct: 22, sale: cur.c, req: cur.qt * 0.22, compulsory: false }
+                ];
+                $("grp-breakdown-body").innerHTML = grpDefs.map(d => {
+                    const diff = d.sale - d.req;
+                    const pctAch = d.req > 0 ? (d.sale / d.req) * 100 : 0;
+                    const met = d.req > 0 && d.sale >= d.req;
+                    const tag = !cur.qt ? `<span class="status-tag tag-muted">Enter target</span>`
+                        : met ? `<span class="status-tag tag-ok">Met</span>`
+                            : d.key === "A" && d.sale === 0 ? `<span class="status-tag tag-bad">Compulsory!</span>`
+                                : `<span class="status-tag tag-warn">Short</span>`;
+                    return `<tr>
+            <td><strong>Group ${d.key}</strong>${d.compulsory ? " *" : ""}</td>
+            <td class="num tabular">${d.pct}%</td>
+            <td class="num tabular">${cur.qt ? fmtINR(d.req) : "—"}</td>
+            <td class="num tabular">${fmtINR(d.sale)}</td>
+            <td class="num tabular">${cur.qt ? pctAch.toFixed(1) + "%" : "—"}</td>
+            <td class="num tabular" style="color:${cur.qt ? (diff >= 0 ? "var(--emerald)" : "var(--danger)") : "inherit"}">${cur.qt ? (diff >= 0 ? "+" : "−") + fmtINR(Math.abs(diff)) : "—"}</td>
+            <td>${tag}</td>
+          </tr>`;
+                }).join("");
+
+                // Slab table
+                $("grp-slab-body").innerHTML = GROUP_SLABS.map((s, idx) => {
+                    const bTxt = s.base !== null ? fmtINR(s.base) : "Flat 3% of target";
+                    const qTxt = s.base !== null ? fmtINR(s.base * q.weight / 100) : (yt > 10000000 ? fmtINR(yt * 0.03 * q.weight / 100) : `3% × ${q.weight}%`);
+                    return `<tr class="${idx === cur.idx ? "active-row" : ""}"><td>${s.label}</td><td class="num tabular">${bTxt}</td><td class="num tabular">${qTxt}</td></tr>`;
+                }).join("");
+
+                const callouts = [];
+                let status = "idle", sub = `Enter Yearly Target and ${q.id} Target`;
+                if (!cur.active) {
+                    callouts.push({ type: "info", html: "Tip: Click <strong>Load PDF Q1 Example</strong> to verify the official ₹66,000 example." });
+                } else if (!cur.stake) {
+                    status = "bad"; sub = "Yearly target is below the first slab (₹40 Lakh)";
+                } else if (!cur.targetMet) {
+                    status = "bad"; sub = `Net sales short of ${q.id} target by ${fmtINR(cur.qt - cur.net)}`;
+                } else if (state.group.strictShare && cur.short.length) {
+                    status = "bad"; sub = "Strict hold: group share requirement not met";
+                    callouts.push({ type: "bad", html: `Group ${cur.short.map(x => x.key).join(", ")} short. Potential payout if waived: <strong>${fmtINR(cur.qBase * cur.pay)}</strong>.` });
+                } else if (cur.a <= 0) {
+                    status = "warn"; sub = `${q.id} (${q.weight}%) · Compulsory Group A missing`;
+                    callouts.push({ type: "bad", html: "<strong>Group A is ₹0!</strong> Per PDF T&amp;C #1, Group A sale is compulsory. Confirm with company." });
+                } else if (cur.short.length) {
+                    status = "warn"; sub = `${q.id} (${q.weight}%) · Paid in ${q.paidIn}`;
+                    callouts.push({ type: "warn", html: `<strong>Group share short (${cur.short.map(x => `${x.key}: needs ${fmtINR(x.req - x.sale)} more`).join(", ")}).</strong> Confirm partial payout rule with company.` });
+                } else if (cur.pay === 0) {
+                    status = "bad"; sub = "Payment after 90 days → ₹0 payout";
+                } else {
+                    status = "ok"; sub = `${q.id} (${q.weight}%) · Paid in ${q.paidIn}`;
+                    callouts.push({ type: "ok", html: "<strong>All conditions met!</strong> Target &amp; all group % (A 20%, B 58%, C 22%) achieved." });
+                }
+
+                renderResultPanel("res-group", {
+                    status,
+                    kicker: `Group Incentive · ${q.id} (${q.weight}%)`,
+                    amount: fmtINR(cur.earned),
+                    sub,
+                    rows: [
+                        { k: "Yearly Basic Incentive", v: cur.stake ? fmtINR(cur.stake) : "—" },
+                        { k: `${q.id} Stake (${q.weight}%)`, v: cur.stake ? fmtINR(cur.qBase) : "—" },
+                        { k: "Gross Sales (A+B+C)", v: fmtINR(cur.gross) },
+                        ...(cur.cn ? [{ k: "Less: Credit Notes", v: "−" + fmtINR(cur.cn), cls: "bad" }] : []),
+                        ...(cur.inst ? [{ k: "Less: Institutional Sales", v: "−" + fmtINR(cur.inst), cls: "bad" }] : []),
+                        ...(cur.gr ? [{ k: "Less: 2× Goods Return", v: "−" + fmtINR(2 * cur.gr), cls: "bad" }] : []),
+                        { k: "Net Eligible Sales", v: fmtINR(cur.net), cls: cur.active ? (cur.targetMet ? "ok" : "bad") : "" },
+                        { k: `${q.id} Target`, v: cur.qt ? fmtINR(cur.qt) : "—" },
+                        { k: "Payment Factor", v: `${cur.pay * 100}%`, cls: cur.pay === 1 ? "ok" : cur.pay > 0 ? "warn" : "bad" }
+                    ],
+                    extraHtml: renderFyMiniBox("All Quarters Summary", qTotals, qi, fyTotal),
+                    callouts
+                });
+
+                setBadge("group", fyTotal, allRes.some(r => r.warn) && fyTotal > 0);
+                return { total: fyTotal, qTotals };
+            }
+
+            function calcProductScheme(key) {
+                const cfg = PRODUCT_SCHEMES[key];
+                const st = state.products[key];
+                const qNums = st.qQty.map(num);
+                const totalQty = qNums.reduce((a, b) => a + b, 0);
+                const matched = cfg.tiers.find(t => t.check(totalQty));
+                const overCap = cfg.cap !== null && totalQty > cfg.cap;
+
+                renderQTabs(`qtabs-${key}`, key, st.qIdx, qNums, v => `${v} ${cfg.unit}`, null, cfg.refQ);
+
+                $("prod-tiers-" + key).innerHTML = cfg.tiers.map(t => `<tr class="${matched && matched.name === t.name ? "active-row" : ""}">
+          <td>${t.name}</td><td>${t.label}</td><td class="num tabular">₹${t.rate} / ${cfg.unit}</td><td class="num tabular">${t.fixed ? fmtINR(t.fixed) : "—"}</td>
+        </tr>`).join("");
+
+                let base = 0, fixed = 0, status = "idle", sub = `Enter quantity in any quarter tab`;
+                const rows = [
+                    { k: `Selected Quarter (${QUARTERS[st.qIdx].id})`, v: `${qNums[st.qIdx]} ${cfg.unit}` },
+                    { k: "Combined Qty (Q1–Q4)", v: `${totalQty.toLocaleString("en-IN", { maximumFractionDigits: 2 })} ${cfg.unit}`, cls: matched ? "ok" : "" }
+                ];
+                const callouts = [];
+
+                if (matched) {
+                    base = totalQty * matched.rate; fixed = matched.fixed; status = "ok"; sub = `${matched.name} (${matched.label})`;
+                    rows.push({ k: `${totalQty} ${cfg.unit} × ₹${matched.rate}`, v: fmtINRDec(base), cls: "ok" });
+                    if (fixed) rows.push({ k: `${matched.name} Fixed Bonus`, v: fmtINR(fixed), cls: "ok" });
+                } else if (overCap) {
+                    status = "warn"; sub = `Exceeds PDF upper limit (${cfg.cap} ${cfg.unit})`;
+                    const top = cfg.tiers[0];
+                    callouts.push({ type: "warn", html: `If capped at ${cfg.cap} ${cfg.unit}: <strong>${fmtINRDec(cfg.cap * top.rate + top.fixed)}</strong><br>If ₹${top.rate}/${cfg.unit}${top.fixed ? ` + ${fmtINR(top.fixed)}` : ""} continues: <strong>${fmtINRDec(totalQty * top.rate + top.fixed)}</strong>.` });
+                } else if (totalQty > 0) {
+                    status = "bad"; const minReq = cfg.tiers[cfg.tiers.length - 1].min;
+                    sub = `Below minimum tier (${minReq} ${cfg.unit})`;
+                    rows.push({ k: "Shortfall to first tier", v: `${(minReq - totalQty).toLocaleString("en-IN", { maximumFractionDigits: 2 })} ${cfg.unit}`, cls: "bad" });
+                }
+
+                const bonusTop = cfg.hasBonus && st.top ? 2500 : 0;
+                const bonusTeam = cfg.hasBonus && st.team ? 2000 : 0;
+                if (bonusTop) rows.push({ k: "Top Performer Bonus", v: fmtINR(bonusTop), cls: "ok" });
+                if (bonusTeam) rows.push({ k: "Team Incentive Bonus", v: fmtINR(bonusTeam), cls: "ok" });
+
+                const total = base + fixed + bonusTop + bonusTeam;
+                if ((bonusTop || bonusTeam) && !matched && !overCap) {
+                    status = "warn";
+                    callouts.push({ type: "warn", html: "Optional bonus checked below minimum tier — confirm with company." });
+                }
+
+                renderResultPanel("res-" + key, {
+                    status: total > 0 && status === "idle" ? "ok" : status,
+                    kicker: cfg.name,
+                    amount: fmtINRDec(total),
+                    sub,
+                    rows,
+                    extraHtml: renderFyMiniBox(`Quantities (${cfg.unit})`, qNums, st.qIdx, totalQty, v => `${v.toLocaleString("en-IN", { maximumFractionDigits: 2 })} ${cfg.unit}`),
+                    callouts
+                });
+                setBadge(key, total, status === "warn");
+                return { total, hasWarning: status === "warn" };
+            }
+
+            function calcLaygrowNeph() {
+                const qTotals = state.laygrowNeph.quarters.map(qd => num(qd.laygrow) * 5 + num(qd.nephrona) * 6);
+                const fyTotal = qTotals.reduce((a, b) => a + b, 0);
+                const qi = state.laygrowNeph.qIdx, q = QUARTERS[qi], qd = state.laygrowNeph.quarters[qi];
+                const lQty = num(qd.laygrow), nQty = num(qd.nephrona);
+
+                renderQTabs("qtabs-laygrow-neph", "laygrow-neph", qi, qTotals, fmtBadge, null, [2]);
+                renderResultPanel("res-laygrow-neph", {
+                    status: qTotals[qi] > 0 ? "ok" : "idle",
+                    kicker: `Laygrow & Nephrona-U · ${q.id}`,
+                    amount: fmtINRDec(qTotals[qi]),
+                    sub: qTotals[qi] > 0 ? "Rewarded from the very first unit" : `Enter quantities for ${q.id}`,
+                    rows: [
+                        { k: `Laygrow (${lQty} kg × ₹5)`, v: fmtINRDec(lQty * 5), cls: lQty ? "ok" : "" },
+                        { k: `Nephrona-U (${nQty} Ltr × ₹6)`, v: fmtINRDec(nQty * 6), cls: nQty ? "ok" : "" }
+                    ],
+                    extraHtml: renderFyMiniBox("All Quarters Summary", qTotals, qi, fyTotal, fmtINRDec)
+                });
+                setBadge("laygrow-neph", fyTotal);
+                return { total: fyTotal, qTotals };
+            }
+
+            function evalMantox(total) {
+                if (total > 400000) return 15000 * (total / 400000);
+                if (total > 300000) return 10000;
+                if (total > 200000) return 5000;
+                return 0;
+            }
+
+            function calcMantoxCombo() {
+                const qSums = state.mantox.quarters.map(qd => num(qd.mantox) + num(qd.nuo) + num(qd.gutsol) + num(qd.hep));
+                const qRewards = qSums.map(evalMantox);
+                const fyTotal = qRewards.reduce((a, b) => a + b, 0);
+                const qi = state.mantox.qIdx, q = QUARTERS[qi], qd = state.mantox.quarters[qi];
+                const combined = qSums[qi], reward = qRewards[qi];
+
+                renderQTabs("qtabs-mantox-combo", "mantox-combo", qi, qRewards, fmtBadge, null, [0, 1, 2]);
+                setHint("hint-mx-mantox", qd.mantox);
+                setHint("hint-mx-nuo", qd.nuo);
+                setHint("hint-mx-gutsol", qd.gutsol);
+                setHint("hint-mx-hep", qd.hep);
+
+                $("mx-slab-body").innerHTML = MANTOX_SLABS.map(s => `<tr class="${combined > 0 && s.check(combined) ? "active-row" : ""}"><td>${s.label}</td><td class="num tabular">${s.reward}</td><td>${s.note}</td></tr>`).join("");
+
+                let status = "idle", sub = `Enter product sales for ${q.id}`;
+                const rows = [{ k: `${q.id} Combined Sales`, v: fmtINR(combined), cls: combined > 200000 ? "ok" : "" }];
+                const callouts = [];
+                if (combined > 400000) {
+                    status = "ok"; sub = "Above ₹4 Lakh — Pro-rata applied";
+                    rows.push({ k: "Effective Rate", v: "3.75%" });
+                    callouts.push({ type: "ok", html: `<code>${fmtINR(combined)} ÷ ₹4,00,000 × ₹15,000</code> = <strong>${fmtINRDec(reward)}</strong>.` });
+                } else if (combined > 300000) { status = "ok"; sub = "Slab: Above ₹3 Lakh to ₹4 Lakh"; }
+                else if (combined > 200000) { status = "ok"; sub = "Slab: Above ₹2 Lakh to ₹3 Lakh"; }
+                else if (combined > 0) { status = "bad"; sub = "Must exceed ₹2 Lakh to qualify"; rows.push({ k: "Shortfall to > ₹2L", v: fmtINR(200001 - combined), cls: "bad" }); }
+
+                renderResultPanel("res-mantox-combo", {
+                    status, kicker: `Mantox Combo · ${q.id}`, amount: fmtINRDec(reward), sub, rows,
+                    extraHtml: renderFyMiniBox("All Quarters Summary", qRewards, qi, fyTotal, fmtINRDec), callouts
+                });
+                setBadge("mantox-combo", fyTotal);
+                return { total: fyTotal, qTotals: qRewards };
+            }
+
+            function evalEightGreatMonth(m) {
+                const b = num(m.budget), a = num(m.actual);
+                if (!b && !a) return { entered: false, reward: 0, extra: 0, idx: -1, msg: "" };
+                if (!b || !a) return { entered: true, incomplete: true, reward: 0, extra: 0, idx: -1, msg: "Enter both budget and actual sales" };
+                const extra = a > b ? a - b : 0;
+                if (a <= b) return { entered: true, reward: 0, extra: 0, idx: -1, msg: "Actual sales did not exceed monthly budget" };
+                if (extra <= 800000) return { entered: true, reward: 0, extra, idx: -1, msg: `Extra ${fmtINR(extra)} (must exceed ₹8 Lakh)` };
+                const idx = EIGHT_GREAT_SLABS.findIndex(s => extra > s.min && extra <= s.max);
+                return { entered: true, reward: idx !== -1 ? EIGHT_GREAT_SLABS[idx].reward : 0, extra, idx, msg: extra > 5000000 ? "Max cap ₹50,000 applied" : EIGHT_GREAT_SLABS[idx].label };
+            }
+
+            function calcEightGreat() {
+                const allQ = state.eightGreat.quarters.map(q => q.months.map(evalEightGreatMonth));
+                const qTotals = allQ.map(ms => ms.reduce((s, x) => s + x.reward, 0));
+                const fyTotal = qTotals.reduce((a, b) => a + b, 0);
+                const qi = state.eightGreat.qIdx, q = QUARTERS[qi], cur = allQ[qi], qd = state.eightGreat.quarters[qi];
+
+                renderQTabs("qtabs-eight-great", "eight-great", qi, qTotals);
+
+                let maxExtra = 0;
+                const rows = [];
+                cur.forEach((d, mi) => {
+                    setHint(`hint-eg-mb-${mi}`, qd.months[mi].budget);
+                    setHint(`hint-eg-ma-${mi}`, qd.months[mi].actual);
+                    if (d.extra > maxExtra) maxExtra = d.extra;
+                    const mini = $(`eg-mini-${mi}`), det = $(`eg-detail-${mi}`);
+                    if (!d.entered) {
+                        mini.textContent = "Not entered"; mini.className = "month-mini-result tabular"; det.textContent = "";
+                        rows.push({ k: mName(q, mi), v: "—" });
+                    } else if (d.incomplete) {
+                        mini.textContent = "Incomplete"; mini.className = "month-mini-result tabular warn"; det.innerHTML = `<span style="color:var(--amber);font-weight:600;">${d.msg}</span>`;
+                        rows.push({ k: q.months[mi], v: "—", cls: "warn" });
+                    } else if (d.reward > 0) {
+                        mini.textContent = fmtINR(d.reward); mini.className = "month-mini-result tabular ok";
+                        det.innerHTML = `Extra above budget: <strong>${fmtINR(d.extra)}</strong> &mdash; ${esc(d.msg)}`;
+                        rows.push({ k: `${q.months[mi]} (+${fmtBadge(d.extra)})`, v: fmtINR(d.reward), cls: "ok" });
+                    } else {
+                        mini.textContent = "₹0 (Not qualified)"; mini.className = "month-mini-result tabular bad";
+                        det.innerHTML = `<span style="color:var(--danger);font-weight:600;">${esc(d.msg)}</span>`;
+                        rows.push({ k: q.months[mi], v: "₹0", cls: "bad" });
+                    }
+                });
+
+                $("eg-slab-body").innerHTML = EIGHT_GREAT_SLABS.map(s => `<tr class="${maxExtra > 800000 && maxExtra > s.min && maxExtra <= s.max ? "active-row" : ""}"><td>${s.label}</td><td class="num tabular">${fmtINR(s.reward)}</td></tr>`).join("");
+
+                renderResultPanel("res-eight-great", {
+                    status: cur.every(x => !x.entered) ? "idle" : qTotals[qi] > 0 ? "ok" : "bad",
+                    kicker: `Eight is Great · ${q.id} (${qShort(q)})`,
+                    amount: fmtINR(qTotals[qi]),
+                    sub: qTotals[qi] > 0 ? `${q.id} monthly total` : "Enter budget & actual sales",
+                    rows,
+                    extraHtml: renderFyMiniBox("All Quarters Summary", qTotals, qi, fyTotal)
+                });
+                setBadge("eight-great", fyTotal);
+                return { total: fyTotal, qTotals };
+            }
+
+            function calcTeamLeader() {
+                const tl = state.teamLeader;
+                const filled = tl.members.filter(m => String(m.amount).trim() !== "");
+                const amounts = filled.map(m => Math.max(0, parseFloat(m.amount) || 0));
+                const totalMembers = amounts.length;
+                const earners = amounts.filter(a => a > 0).length;
+                const sum = amounts.reduce((a, b) => a + b, 0);
+
+                if (!totalMembers) {
+                    renderResultPanel("res-team-leader", {
+                        status: "idle", kicker: `Team Leader · ${tl.period}`, amount: "₹0",
+                        sub: "Enter member incentives (0 for non-earners)",
+                        rows: [{ k: "Scheme", v: tl.scheme }, { k: "Period", v: tl.period }]
+                    });
+                    setBadge("team-leader", 0);
+                    return { total: 0 };
+                }
+
+                const ratio = earners / totalMembers;
+                const ok = earners * 2 >= totalMembers;
+                const maxAll = (sum / totalMembers) * 1.5;
+                const maxEarn = earners ? (sum / earners) * 1.5 : 0;
+                const headline = ok ? (tl.mode === "earning" ? maxEarn : maxAll) : 0;
+
+                renderResultPanel("res-team-leader", {
+                    status: ok ? "ok" : "bad",
+                    kicker: `Team Leader · ${tl.period}`,
+                    amount: fmtINRDec(headline),
+                    sub: ok ? `${tl.mode === "earning" ? "Earners-only" : "All-members"} average × 150%` : `Only ${(ratio * 100).toFixed(0)}% earned (min 50% required)`,
+                    rows: [
+                        { k: "Scheme", v: tl.scheme },
+                        { k: "Members Earning (> ₹0)", v: `${earners} / ${totalMembers} (${(ratio * 100).toFixed(0)}%)`, cls: ok ? "ok" : "bad" },
+                        { k: "Total Team Incentives", v: fmtINRDec(sum) },
+                        { k: "150% Avg (All Members)", v: ok ? fmtINRDec(maxAll) : "₹0", cls: tl.mode === "all" && ok ? "ok" : "" },
+                        { k: "150% Avg (Earners Only)", v: ok ? fmtINRDec(maxEarn) : "₹0", cls: tl.mode === "earning" && ok ? "ok" : "" }
+                    ]
+                });
+                setBadge("team-leader", headline);
+                return { total: headline };
+            }
+
+            function renderSummary(res) {
+                let bestSum = 0;
+                const qRows = QUARTERS.map((q, qi) => {
+                    const v = res.volume.qTotals[qi], g = res.group.qTotals[qi], best = Math.max(v, g);
+                    bestSum += best;
+                    const winner = v === 0 && g === 0 ? "—" : v > g ? "Volume" : g > v ? "Group" : "Tie";
+                    return `<tr>
+            <td><strong>${q.id} (${esc(qShort(q))})</strong></td>
+            <td class="num tabular">${fmtINR(v)}</td>
+            <td class="num tabular">${fmtINR(g)}</td>
+            <td>${winner === "—" ? `<span class="status-tag tag-muted">—</span>` : `<span class="status-tag tag-ok">${winner}</span>`}</td>
+            <td class="num tabular" style="font-weight:700; color:${best > 0 ? "var(--emerald)" : "var(--ink-muted)"}">${fmtINR(best)}</td>
+          </tr>`;
+                }).join("");
+
+                const prodRows = [
+                    { id: "thermo-pow", name: "Thermogard (Powder)", amt: res["thermo-pow"].total, warn: res["thermo-pow"].hasWarning },
+                    { id: "thermo-liq", name: "Thermogard (Liquid)", amt: res["thermo-liq"].total, warn: res["thermo-liq"].hasWarning },
+                    { id: "crdx-liq", name: "CRDX IR (Liquid)", amt: res["crdx-liq"].total, warn: res["crdx-liq"].hasWarning },
+                    { id: "crdx-pow", name: "CRDX IR (Powder)", amt: res["crdx-pow"].total, warn: res["crdx-pow"].hasWarning },
+                    { id: "colikil-pow", name: "Colikil R (Powder)", amt: res["colikil-pow"].total, warn: res["colikil-pow"].hasWarning },
+                    { id: "laygrow-neph", name: "Laygrow & Nephrona-U", amt: res["laygrow-neph"].total, warn: false },
+                    { id: "mantox-combo", name: "Mantox / NUO / Gutsol / Hep-ES", amt: res["mantox-combo"].total, warn: false }
+                ];
+                const prodTotal = prodRows.reduce((s, r) => s + r.amt, 0);
+                const egTotal = res["eight-great"].total;
+                const grand = bestSum + prodTotal + egTotal;
+                setBadge("summary", grand);
+
+                $("summary-content").innerHTML = `
+          <div class="summary-hero-grid">
+            <div class="kpi-card emerald">
+              <div class="kpi-label">Estimated Annual Grand Total</div>
+              <div class="kpi-value tabular">${fmtINRDec(grand)}</div>
+              <div class="kpi-note">${esc(fyDisplay())} &middot; Best core per quarter + Spot + Eight is Great</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Core Total (Best per Quarter)</div>
+              <div class="kpi-value tabular">${fmtINR(bestSum)}</div>
+              <div class="kpi-note">FY Volume: ${fmtINR(res.volume.total)} &middot; FY Group: ${fmtINR(res.group.total)}</div>
+            </div>
+            <div class="kpi-card amber">
+              <div class="kpi-label">Product Spot + Eight is Great</div>
+              <div class="kpi-value tabular">${fmtINRDec(prodTotal + egTotal)}</div>
+              <div class="kpi-note">All 4 quarters combined</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">1. Quarter-by-Quarter Core Comparison (Volume vs. Group)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Quarter</th><th class="num">Volume</th><th class="num">Group</th><th>Higher</th><th class="num">Claimable</th></tr></thead>
+                <tbody>
+                  ${qRows}
+                  <tr class="total-row"><td>Full-Year Total</td><td class="num tabular">${fmtINR(res.volume.total)}</td><td class="num tabular">${fmtINR(res.group.total)}</td><td>—</td><td class="num tabular">${fmtINR(bestSum)}</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">2. Product-Wise Spot Incentives (All Quarters)</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Category</th><th class="num">Amount</th><th class="no-print">Action</th></tr></thead>
+                <tbody>
+                  ${prodRows.map(r => `<tr>
+                    <td><strong>${esc(r.name)}</strong>${r.warn ? ` <span class="status-tag tag-warn">Verify</span>` : ""}</td>
+                    <td class="num tabular" style="font-weight:700; color:${r.amt > 0 ? "var(--emerald)" : "var(--ink-muted)"}">${fmtINRDec(r.amt)}</td>
+                    <td class="no-print"><button type="button" class="btn btn-sm" data-go="${r.id}">Open</button></td>
+                  </tr>`).join("")}
+                  <tr class="active-row"><td>Product-Wise Subtotal</td><td class="num tabular">${fmtINRDec(prodTotal)}</td><td class="no-print"></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">3. Special Monthly Scheme &amp; Team Leader</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Category</th><th>Note</th><th class="num">Amount</th><th class="no-print">Action</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Eight is Great / Dus ka Dum</strong></td><td>All quarters (included above)</td><td class="num tabular" style="font-weight:700; color:${egTotal > 0 ? "var(--emerald)" : "var(--ink-muted)"}">${fmtINR(egTotal)}</td><td class="no-print"><button type="button" class="btn btn-sm" data-go="eight-great">Open</button></td></tr>
+                  <tr><td><strong>Team Leader Incentive</strong></td><td>Shown separately (not added to personal total)</td><td class="num tabular" style="font-weight:700;">${fmtINRDec(res["team-leader"].total)}</td><td class="no-print"><button type="button" class="btn btn-sm" data-go="team-leader">Open</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>`;
+            }
+
+            /* -------------------- Sync & Update -------------------- */
+            function renderAllForms() {
+                updateFyHeaders();
+                renderVolumeForm();
+                renderGroupForm();
+                Object.keys(PRODUCT_SCHEMES).forEach(renderProductForm);
+                renderLaygrowForm();
+                renderMantoxForm();
+                renderEightGreatForm();
+                $("tl-scheme").value = state.teamLeader.scheme;
+                $("tl-period").value = state.teamLeader.period;
+                $("tl-mode-all").checked = state.teamLeader.mode === "all";
+                $("tl-mode-earning").checked = state.teamLeader.mode === "earning";
+                renderTeamMembers();
+            }
+
+            function updateAll() {
+                const res = {
+                    volume: calcVolume(),
+                    group: calcGroup(),
+                    "thermo-pow": calcProductScheme("thermo-pow"),
+                    "thermo-liq": calcProductScheme("thermo-liq"),
+                    "crdx-liq": calcProductScheme("crdx-liq"),
+                    "crdx-pow": calcProductScheme("crdx-pow"),
+                    "colikil-pow": calcProductScheme("colikil-pow"),
+                    "laygrow-neph": calcLaygrowNeph(),
+                    "mantox-combo": calcMantoxCombo(),
+                    "eight-great": calcEightGreat(),
+                    "team-leader": calcTeamLeader()
+                };
+                renderSummary(res);
+                saveApp();
+            }
+
+            function switchTab(tabId) {
+                if (!TAB_TITLES[tabId]) tabId = "volume";
+                app.activeTab = tabId;
+                document.querySelectorAll(".tab-panel").forEach(p => { p.hidden = p.dataset.panel !== tabId; });
+                document.querySelectorAll(".nav-item").forEach(b => {
+                    if (b.dataset.tab === tabId) b.setAttribute("aria-current", "page");
+                    else b.removeAttribute("aria-current");
+                });
+                $("mobileNavLabel").textContent = "Category: " + TAB_TITLES[tabId];
+                $("sidebarNav").classList.remove("open");
+                $("mobileNavToggle").setAttribute("aria-expanded", "false");
+                saveApp();
+            }
+
+            /* -------------------- Init & Events -------------------- */
+            initStaticLists();
+            renderAllForms();
+            switchTab(app.activeTab);
+            updateAll();
+
+            $("mobileNavToggle").addEventListener("click", () => {
+                const open = $("sidebarNav").classList.toggle("open");
+                $("mobileNavToggle").setAttribute("aria-expanded", String(open));
+            });
+
+            $("fyMode").addEventListener("change", e => {
+                app.years[yearKey()] = state;
+                app.fyMode = e.target.value;
+                state = mergeYearData(app.years[yearKey()]);
+                renderAllForms(); updateAll();
+            });
+
+            $("fyStartYear").addEventListener("change", e => {
+                const yr = parseInt(e.target.value, 10);
+                if (!Number.isInteger(yr) || yr < 2000 || yr > 2100) return;
+                app.years[yearKey()] = state;
+                app.fyStartYear = yr;
+                state = mergeYearData(app.years[yearKey()]);
+                renderAllForms(); updateAll();
+            });
+
+            document.addEventListener("click", e => {
+                const t = e.target;
+                const tabBtn = t.closest("[data-tab]");
+                if (tabBtn) { switchTab(tabBtn.dataset.tab); return; }
+
+                const goBtn = t.closest("[data-go]");
+                if (goBtn) { switchTab(goBtn.dataset.go); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+
+                const tlBtn = t.closest("[data-go-tl]");
+                if (tlBtn) { state.teamLeader.scheme = tlBtn.dataset.goTl; $("tl-scheme").value = tlBtn.dataset.goTl; switchTab("team-leader"); updateAll(); return; }
+
+                const qTab = t.closest("[data-qscope]");
+                if (qTab) {
+                    const scope = qTab.dataset.qscope, qi = Number(qTab.dataset.qi);
+                    if (scope === "volume") { state.volume.qIdx = qi; renderVolumeForm(); }
+                    else if (scope === "group") { state.group.qIdx = qi; renderGroupForm(); }
+                    else if (PRODUCT_SCHEMES[scope]) { state.products[scope].qIdx = qi; renderProductForm(scope); }
+                    else if (scope === "laygrow-neph") { state.laygrowNeph.qIdx = qi; renderLaygrowForm(); }
+                    else if (scope === "mantox-combo") { state.mantox.qIdx = qi; renderMantoxForm(); }
+                    else if (scope === "eight-great") { state.eightGreat.qIdx = qi; renderEightGreatForm(); }
+                    updateAll(); return;
+                }
+
+                const resetQ = t.closest("[data-reset-qtr]");
+                if (resetQ) {
+                    const sec = resetQ.dataset.resetQtr;
+                    if (sec === "volume") { state.volume.quarters[state.volume.qIdx] = emptyVolQ(); renderVolumeForm(); }
+                    else if (sec === "group") { state.group.quarters[state.group.qIdx] = emptyGrpQ(); renderGroupForm(); }
+                    else if (sec === "laygrow-neph") { state.laygrowNeph.quarters[state.laygrowNeph.qIdx] = { laygrow: "", nephrona: "" }; renderLaygrowForm(); }
+                    else if (sec === "mantox-combo") { state.mantox.quarters[state.mantox.qIdx] = { mantox: "", nuo: "", gutsol: "", hep: "" }; renderMantoxForm(); }
+                    else if (sec === "eight-great") { state.eightGreat.quarters[state.eightGreat.qIdx] = emptyEgQ(); renderEightGreatForm(); }
+                    updateAll(); return;
+                }
+
+                const resetBtn = t.closest("[data-reset]");
+                if (resetBtn) {
+                    const sec = resetBtn.dataset.reset, def = defaultYearData();
+                    if (sec === "volume") state.volume = def.volume;
+                    else if (sec === "group") state.group = def.group;
+                    else if (PRODUCT_SCHEMES[sec]) state.products[sec] = def.products[sec];
+                    else if (sec === "laygrow-neph") state.laygrowNeph = def.laygrowNeph;
+                    else if (sec === "mantox-combo") state.mantox = def.mantox;
+                    else if (sec === "eight-great") state.eightGreat = def.eightGreat;
+                    else if (sec === "team-leader") state.teamLeader = def.teamLeader;
+                    renderAllForms(); updateAll(); return;
+                }
+
+                const delBtn = t.closest("[data-tl-del]");
+                if (delBtn && state.teamLeader.members.length > 1) {
+                    state.teamLeader.members.splice(Number(delBtn.dataset.tlDel), 1);
+                    renderTeamMembers(); updateAll();
+                }
+            });
+
+            $("btnPrint").onclick = () => window.print();
+            $("btnPrintSummary").onclick = () => window.print();
+            $("btnResetAll").onclick = () => {
+                if (!confirm(`Clear all entered values for ${fyDisplay()}?`)) return;
+                state = defaultYearData();
+                renderAllForms(); updateAll();
+            };
+
+            $("btnLoadGroupExample").onclick = () => {
+                state.group.qIdx = 0;
+                state.group.yearlyTarget = "9000000";
+                state.group.quarters[0] = { target: "2250000", a: "500000", b: "1450000", c: "550000", cn: "0", gr: "0", inst: "0", pay: "1" };
+                renderGroupForm(); updateAll();
+            };
+
+            $("btnAddMember").onclick = () => {
+                state.teamLeader.members.push({ name: `Member ${state.teamLeader.members.length + 1}`, amount: "" });
+                renderTeamMembers(); updateAll();
+            };
+
+            $("btnApplyPaste").onclick = () => {
+                const vals = $("tl-paste").value.split(/[\s,]+/).filter(Boolean).map(Number).filter(x => Number.isFinite(x) && x >= 0);
+                if (!vals.length) return;
+                state.teamLeader.members = vals.map((v, i) => ({ name: `Member ${i + 1}`, amount: String(v) }));
+                $("tl-paste").value = "";
+                renderTeamMembers(); updateAll();
+            };
+
+            document.addEventListener("input", e => {
+                const t = e.target;
+                if (t.dataset.volM !== undefined) {
+                    state.volume.quarters[state.volume.qIdx].months[Number(t.dataset.volM)][t.dataset.volF] = t.value;
+                    updateAll(); return;
+                }
+                if (t.dataset.prodQkey) {
+                    state.products[t.dataset.prodQkey].qQty[Number(t.dataset.prodQi)] = t.value;
+                    updateAll(); return;
+                }
+                if (t.dataset.egM !== undefined) {
+                    state.eightGreat.quarters[state.eightGreat.qIdx].months[Number(t.dataset.egM)][t.dataset.egF] = t.value;
+                    updateAll(); return;
+                }
+                if (t.dataset.tlI !== undefined) {
+                    state.teamLeader.members[Number(t.dataset.tlI)][t.dataset.tlF] = t.value;
+                    updateAll(); return;
+                }
+
+                const gq = state.group.quarters[state.group.qIdx];
+                const lq = state.laygrowNeph.quarters[state.laygrowNeph.qIdx];
+                const mq = state.mantox.quarters[state.mantox.qIdx];
+                switch (t.id) {
+                    case "vol-target": state.volume.quarters[state.volume.qIdx].target = t.value; break;
+                    case "grp-yearly-target": state.group.yearlyTarget = t.value; break;
+                    case "grp-qtr-target": gq.target = t.value; break;
+                    case "grp-a": gq.a = t.value; break;
+                    case "grp-b": gq.b = t.value; break;
+                    case "grp-c": gq.c = t.value; break;
+                    case "grp-cn": gq.cn = t.value; break;
+                    case "grp-gr": gq.gr = t.value; break;
+                    case "grp-inst": gq.inst = t.value; break;
+                    case "ln-laygrow": lq.laygrow = t.value; break;
+                    case "ln-nephrona": lq.nephrona = t.value; break;
+                    case "mx-mantox": mq.mantox = t.value; break;
+                    case "mx-nuo": mq.nuo = t.value; break;
+                    case "mx-gutsol": mq.gutsol = t.value; break;
+                    case "mx-hep": mq.hep = t.value; break;
+                    default: return;
+                }
+                updateAll();
+            });
+
+            document.addEventListener("change", e => {
+                const t = e.target;
+                if (t.dataset.volM !== undefined && t.dataset.volF === "pay") {
+                    state.volume.quarters[state.volume.qIdx].months[Number(t.dataset.volM)].pay = t.value;
+                    updateAll(); return;
+                }
+                if (t.dataset.prodKey && t.type === "checkbox") {
+                    state.products[t.dataset.prodKey][t.dataset.prodField] = t.checked;
+                    updateAll(); return;
+                }
+                if (t.name === "tl-mode") { state.teamLeader.mode = t.value; updateAll(); return; }
+
+                switch (t.id) {
+                    case "vol-new-territory": state.volume.quarters[state.volume.qIdx].newTerritory = t.checked; break;
+                    case "vol-custom-targets": state.volume.quarters[state.volume.qIdx].customTargets = t.checked; renderVolumeForm(); break;
+                    case "grp-pay": state.group.quarters[state.group.qIdx].pay = t.value; break;
+                    case "grp-strict-share": state.group.strictShare = t.checked; break;
+                    case "tl-scheme": state.teamLeader.scheme = t.value; break;
+                    case "tl-period": state.teamLeader.period = t.value; break;
+                    default: return;
+                }
+                updateAll();
+            });
+        })();
+    </script>
+</body>
+
+</html>
